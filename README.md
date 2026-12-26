@@ -1,5 +1,7 @@
 # Counting and stability for finite spectra of flat tori
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25666947.svg)](https://doi.org/10.5281/zenodo.25666947)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 How many flat tori can have the same first eigenvalues? What changes if those measurements are slightly wrong? These three articles give mathematical bounds and examples whose answers can be checked by hand. Each article can be read on its own.
