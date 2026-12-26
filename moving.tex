@@ -1,0 +1,644 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.26in,vmargin=1.08in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={What one more eigenvalue can tell us},
+ pdfauthor={bigjokker},pdfsubject={Stability from finite spectra of real flat tori},
+ pdfkeywords={flat tori, inverse spectral problems, spectral geometry, positive quadratic forms, stability}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ One more eigenvalue\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.34}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\titleblock}[1]{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \enspace$\cdot$\enspace 26 December 2026\par}
+\end{center}}
+\begin{document}
+
+\newcommand{\mx}[1]{\|#1\|_{\max}}
+\newcommand{\Qp}{Q_+}
+\newcommand{\Qm}{Q_-}
+\titleblock{What one more eigenvalue can tell us}
+
+\noindent
+Suppose a flat three-torus comes from a known family, but the
+measurements may come from \emph{any} flat three-torus. How much
+can one more eigenvalue improve the reconstruction? Here is an
+example in which the exact worst amplification of small errors
+falls from $399.5$ to $3$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & First 18 & First 19\\
+\midrule
+Largest ratio of matrix error to spectral error
+ & $399.5$ & $3$\\
+Maximum matrix error at spectral error $10^{-5}$
+ & $0.003995$ & $0.000030$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this example the first eighteen eigenvalues already determine
+a unique isometry class at every parameter. At a fixed parameter
+the optimal local amplification is at most $1.5$. The much larger
+factor appears when the parameter and the measurement errors
+change together. The nineteenth entry resolves an ambiguity
+about which lattice vector produced the eighteenth.
+
+We give an exact formula for the improvement in a family of
+examples. The gain can be arbitrarily large. A second example
+exhibits a different effect. A second exact answer appears at
+one endpoint. The resulting jump in the worst error prevents
+an algorithm from returning a guaranteed error bound from
+arbitrarily accurate approximate data alone, even with a
+promise that the number of exact answers is finite. Again the
+nineteenth observation resolves the problem.
+
+\op{Guide}
+Section~\ref{list} states the first result. Section~\ref{basis}
+forces a common coordinate system from the measurements.
+Sections~\ref{recognize}--\ref{attain} prove the two constants.
+Sections~\ref{disappear}--\ref{real} give the example with two
+answers. The appendix gives the exact worst error once
+the parameter reaches its limit. The calculations use no volume hypothesis. All decimals
+in the proofs are exact.
+
+\pg
+\section{Lists and errors}\label{list}
+
+For a real positive definite Gram matrix $G$ of a frequency
+lattice in dimension three, the positive Laplace eigenvalues
+divided by $4\pi^2$ are $G[v]=v^tGv$, $0\ne v\in\Z^3$, with
+multiplicities. Keep one entry per sign pair $\{v,-v\}$,
+including all multiples. Denote the first $m$ in increasing
+order with ties by $\Phi_m(G)$. Thus $2m-1$ or $2m$ original
+entries give the same comparisons.
+
+Given reference matrices $Q$ with common list $y$, let
+\[
+   D=\|\Phi_m(G)-y\|_\infty,\qquad
+   E=\min_{Q,\,U\in\GL_3(\Z)}\mx{U^tGU-Q}.
+\]
+Here $\mx{\cdot}$ is the largest absolute entry. We fix
+the reference bases throughout. The minimum exists since
+bounded diagonal values allow finitely many columns.
+In the first example use a single reference at each parameter,
+\[
+ Q=\begin{pmatrix}1&p&q\\p&1&r\\q&r&1\end{pmatrix},
+ \quad
+ p=t,\quad q=.1-(1-a)t,\quad r=.2,
+ \quad 0<a\le1,\quad 0\le t\le.01.
+\]
+The first three pairs have value one. The next seven are
+\[
+  2-2r,\quad 2-2q,\quad 2-2p,\quad 2+2p,\quad 2+2q,\quad
+  H,\quad H+g,
+  \qquad
+  H=2.4,\quad g=(4-2a)t .
+\]
+Indeed the least three-coordinate sign vector is $(1,1,-1)$
+up to simultaneous reversal. It costs $3+2p-2q-2r$.
+The minimum eigenvalue of $Q$ is at least $.7$ by row sums,
+so integer vectors of coordinate square sum at least four
+cannot enter.
+
+\begin{thm}\label{moving}
+Each of these lists with $m=9$ or $10$ determines the displayed
+class. For $D\le.001$, the sharp bounds uniform in $t$ are
+\[
+   E\le C_m D,\qquad C_9=\frac4a-\frac12,\qquad
+   C_{10}=\min\left(3,\frac54+\frac{3}{2a}\right).
+\]
+For $0<D\le .001$ equality is attainable for nine pairs
+exactly when $D\le a/200$. For ten pairs it is attainable
+throughout the interval. The opening example uses $a=.01$.
+\end{thm}
+
+\pg
+\section{Why the first three directions form a basis}\label{basis}
+
+\begin{lemma}\label{unit}
+Suppose the first three sign pairs have values in $[.97,1.03]$,
+and the next six in $[L_0,H_0]\subset[1.59,2.41]$.
+The first three form an integral basis.
+\end{lemma}
+\begin{proof}
+Given independent lattice vectors, write a point in their span
+in that basis and round its coefficients independently to
+neighboring integers, preserving means. The expected squared
+distance is at most one quarter of the sum of their squared
+lengths. Any two of our first three pairs are independent since
+a multiple other than a sign would violate the minimum. If the
+three are independent, the estimate $3(1.03)/4<.97$ excludes
+a nontrivial lattice coset in their span.
+
+Suppose instead that they lie in a plane. Any two, say $x,y$,
+generate the plane lattice by the same rounding test.
+Their inner product has magnitude at most $.545$ by the
+minimum. The least Gram eigenvalue is at least $.425$,
+so the third short vector is $x-y$ after signs. Hence
+$\langle x,y\rangle\ge.455$. The direction $x+y$ costs at
+least $2.85$. For $\max(|i|,|j|)\ge2$ we have
+\[
+ |ix+jy|^2\ge .97(i^2+j^2)-1.09|ij|
+     \ge .85(i^2+j^2-|ij|)\ge 2.55 .
+\]
+The six further observations must all lie outside the plane.
+
+A vector $w$ giving the fourth observation completes $x,y$
+to a basis. A nonzero fractional coset would have nonintegral
+$w$ coordinate, since the plane is saturated. Rounding would
+give a vector outside the plane of squared length at most
+$(2.06+2.41)/4<L_0$. Rounding just the horizontal part of
+$w$ also bounds its squared height below by $L_0-.515$.
+As $4(L_0-.515)>H_0$, orient each of the six vectors so that
+its coefficient of $w$ is one.
+
+These six vectors lie in a single translate of the plane
+lattice. Two agree modulo twice that plane lattice, which has
+only four residue classes in the translate. Their midpoint
+is in the translate and has squared length at most
+$H_0-.97<L_0$, by subtracting a quarter of the squared difference
+from the average. This contradicts the fourth observation.
+\end{proof}
+
+The argument allows the ninth value to come from a partially
+observed tie. It never assumes that the first three observations
+are exactly equal.
+
+\pg
+\section{Identifying the two competing rows}\label{recognize}
+
+Assume $D\le e\le.001$. Use Lemma~\ref{unit} with
+$L_0=1.6-e$ and $H_0=2.4+e$. In the resulting basis write
+the diagonal entries as $1+x_i$ with $|x_i|\le e$. For each
+pair of axes take the shorter sum or difference. Its value
+is at most $2+2e$. These three values, when sorted, dominate
+observations four, five and six respectively. Hence the
+absolute off-diagonal entries, sorted in descending order,
+are at most
+\[
+          .2+1.5e,\qquad .1+1.5e,\qquad .01+1.5e .
+\]
+Indeed each shorter value equals its diagonal sum minus twice
+the magnitude, and all diagonal sums are at most $2+2e$.
+This gives a least eigenvalue at least $.7-4e$. Every sign
+triple costs at least $2.38-12e$, above observation eight.
+Every coordinate square sum at least four costs more than
+$H+g+e$.
+
+The rows near $1.6$ and $2-2q$ must be shorter pairs, since
+each longer pair costs at least $2-2e$. They identify the
+edges $r,q$ and give their magnitudes to within $1.5e$.
+Permute the axes and choose signs so these two entries are
+positive. Their longer partners have errors at most $5e$
+against $2+2r$ and $2+2q$. Thus the two rows near $2\pm2p$
+come from the remaining edge, in order, and the next one
+is the longer $q$ pair. Write $p',q',r'$ in the reference
+edge order. The only triple which can enter is $(1,1,-1)$,
+since a positive contribution from either large edge gives
+at least $3-3e+2(.09-1.5e)-2(.21+3e)>H+g+e$.
+
+Put
+\[
+ \begin{array}{lll}
+  s=x_1+x_2,& u=x_1+x_3,& v=x_2+x_3,\\
+  P=2(|p'|-p),& Q_0=2(q'-q),& R=2(r'-r).
+ \end{array}
+\]
+From the two rows each for $p,q$ and the shorter row for $r$,
+\[
+       |s|+|P|\le e,\quad |u|+|Q_0|\le e,\quad
+       |\ell|\le e,\qquad \ell=v-R .
+\]
+Every entry other than $p'$ thus has error at most $3e/2$.
+The same holds for $p'$ when nonnegative. With $p'<0$ its
+error is $2t+P/2$.
+
+\pg
+\section{Eighteen observations}\label{nine}
+
+Take $p'<0$. The deviations of the longer $r$ pair and the
+competing triple from $H$ are respectively
+\[
+          v+R,\qquad -2at+x_1+\ell-P-Q_0 .
+\]
+Each is at least $-e$, since the earlier eight rows are already
+accounted for. In particular
+$\ell\le\min(e,2v+e)\le e+v/2$. Thus
+\[
+  2at+P\le e+x_1+\ell-Q_0
+     \le 3e+(s+u)/2-|u|.
+\]
+Using $1-a/2\ge1/2$ and $|P|\le e-|s|$, we obtain
+\[
+  a(2t+P/2)\le
+       3e+(s+u)/2-|u|-(1-a/2)P\le(4-a/2)e.
+\]
+This proves the first bound and, at zero error, uniqueness.
+For $a<1$, equality at positive error forces $s=u=0$ and
+$P=-e$, since $1-a/2>1/2$. Thus $t=2e/a$, so $e\le a/200$.
+
+\op{Sharpness}
+Take $0<e\le\min(.001,a/200)$ and set $t=2e/a$. Keep the
+diagonal one and choose
+\[
+           p'=-t+e/2,\qquad q'=q-e/2,\qquad r'=r-e/2 .
+\]
+All three shorter pairs have deviation $e$, their partners
+have deviation $-e$, and the triple has value $H-e$.
+The estimates by row sums exclude other rows. Thus $D=e$,
+including when only one of the tied final pairs is heard.
+The displayed basis gives entry error $2t-e/2=C_9e$.
+
+No better basis can hide the change of sign. A non-axis column
+costs at least $1.6-e$, giving a diagonal discrepancy greater
+than $.59$. Reassigning an edge magnitude costs more than
+$.07$, and reversing a large positive edge costs more than
+$.17$. These exceed the proposed error, at most $.02$.
+With the larger signs and all labels retained, the sign on
+the small edge is fixed by the product of signs. This proves
+sharpness and gives the same test for the witnesses below.
+
+The triple costs $H+g$ in the reference. When it replaces a
+pair in the rival, the list may omit the longer pair. At $a=.01$ this lets
+an entry change by $399.5e$ within spectral error $e$ for
+every $0<e\le a/200=.00005$. The appendix gives the exact
+maximum for all $e\le.001$.
+
+\pg
+\section{Nineteen observations}\label{ten}
+
+Now both final rows must be heard. In the case $p'<0$ each
+deviation is still at least $-e$ and their sum is at least
+$g-2e$. This holds whichever row comes first. From the triple
+alone and the sum, respectively,
+\begin{align}
+     2at+P &\le 3e+x_1-|u|,\label{ineq1}\\
+      4t+P &\le 3e+x_1+2v-|u|.\label{ineq2}
+\end{align}
+Indeed $g+2at=4t$ and $(v+R)+\ell=2v$.
+Since $x_1-|u|\le-x_3$, the right side of
+\eqref{ineq2} is at most $3e+2x_2+x_3\le6e$.
+This proves the upper bound $3e$ on the error.
+
+Average \eqref{ineq1} and \eqref{ineq2}, using
+$x_1+v=x_2+u$, to get
+\[
+                    (2+a)t+P\le4e .
+\]
+Next add three copies of \eqref{ineq1} to \eqref{ineq2}.
+Use
+\[
+    4x_1+2v-4|u|=2s+2u-4|u|\le2s\le2e+2P
+\]
+and divide after collecting the $P$ terms. This gives
+\[
+                   (2+3a)t+P\le7e .
+\]
+For $a\ge6/7$ take a convex combination of these last two
+inequalities, giving the second weight $(2-a)/(2a)$.
+The result is
+\[
+                 4t+P\le (5/2+3/a)e.
+\]
+Together these estimates give the claimed minimum in
+Theorem~\ref{moving}.
+
+\op{Pointwise comparison with nine pairs}
+At fixed $t>0$ sufficiently small errors force $p'>0$ by
+the bound in Section~\ref{nine}. The triple stays strictly above
+the longer $r$ pair. Both measurements for every edge then
+give off-diagonal errors at most $e/2$. Increasing one diagonal
+by $e$ attains factor one. At $t=0$ the $p'$ error is at most
+$e/2$ for either sign and the $r'$ error is at most $3e/2$.
+Increase diagonals 2 and 3 by $e$, and entry 23 and its transpose
+by $3e/2$. The triple shifts by $-e$, the longer $r$ pair by
+$5e$. This realizes factor $3/2$ by the same basis test.
+
+\pg
+\section{Exchanging the last two rows}\label{attain}
+
+We construct maximizers for the ten-pair problem for every
+$0<e\le.001$. Use the three diagonal changes $x_i$ and put
+\[
+             p'=-t-P/2,\qquad q'=q+Q_0/2,\qquad r'=r+R/2.
+\]
+
+\op{The constant part of the answer}
+Take
+\[
+ t=\begin{cases}
+    3e/2&0<a\le2/3,\\
+    7e/4&2/3<a\le6/7 .
+ \end{cases}
+\]
+Set
+\[
+   (x_1,x_2,x_3)=(-e,e,e),\qquad
+   (P,Q_0,R)=(6e-4t,-e,g-3e).
+\]
+Then $4e\le g\le6e$, $|P|\le e$, $s=u=0$ and
+$\ell=5e-g$. The first eight errors are at most $e$.
+The triple deviation from $H$ is $-e$, and the longer pair
+deviation is $g-e$. The error $2t+P/2$ equals $3e$.
+
+\op{The decreasing part}
+For $6/7\le a\le1$ set
+\[
+ t=\frac{3e}{2a},\qquad b=2t-5e/2,\qquad
+ (x_1,x_2,x_3)=(-b,e,b),\qquad (P,Q_0,R)=(-b,-e,b).
+\]
+Now $e/2\le b\le e$, $s=e-b$, $u=0$, $\ell=e$.
+Again the first eight errors are at most $e$, and the triple
+and longer pair deviations are $-e$ and $g-e$. The error
+$2t-b/2$ equals $(5/4+3/(2a))e$.
+
+In both cases the entries give strictly diagonally dominant
+positive forms and satisfy the bounds excluding additional
+rows in Section~\ref{recognize}. The order of the last two rows
+has reversed. The residual is exactly $e$, and the basis test
+in Section~\ref{nine} proves these entry errors cannot decrease.
+This completes Theorem~\ref{moving}.
+
+At the initial crossing $t=0$ all edge magnitudes are distinct
+and two are nonzero. Only the simultaneous reversal of the three
+axes and the identity preserve the matrix. With ten pairs, both
+final rows are heard at $t=0$, so $|v|+|R|\le e$ there.
+The pointwise factor falls to one, attained by increasing
+one diagonal by $e$.
+
+\pg
+\section{A second answer at a single parameter}\label{disappear}
+
+For $1/8\le c\le .14$ put $t=c-1/8$. Write $Q_\pm(c)$
+for the forms with diagonal one and all off-diagonal entries
+$\pm c$. The observations are those of $\Qp(c)$. For nine
+pairs they are
+\[
+      1,1,1,L,L,L,H,H,H,\qquad L=2-2c,\quad H=2+2c .
+\]
+The tenth value is $3-2c$. Indeed the shortest sign triple
+has that value and coordinate square sum at least four costs
+at least $4(1-2c)>3-2c$. At $t=0$ the shortest triple for
+$\Qm(c)$ has value $3-6c=H$. Its determinant differs from
+that of the positive form since the two determinants are
+$1-3c^2\pm 2c^3$.
+
+\begin{thm}\label{jump}
+For nine pairs the exact inverse consists of $\Qp(c)$ and,
+only at $t=0$, also $\Qm(1/8)$. With these reference matrices
+let $F_c(e)$ be the supremum of $E$ for $D\le e$.
+For $0\le e\le.03$ this is
+\[
+ F_c(e)=
+ \begin{cases}
+   3e/2 & t=0,\\
+   e & t>0,\ e<2t,\\
+   2c+\tfrac12\min\{(5e-16t)/3,(5e-16t)/7\}
+                                      &t>0,\ e\ge2t .
+ \end{cases}
+\]
+At $e=2t>0$ the value jumps to $1/4+t$. For ten pairs
+the sole answer is $\Qp(c)$ at every parameter, and using
+only that reference the supremum is $e$ on the same interval.
+\end{thm}
+
+\op{Recovering the short pairs}
+Apply Lemma~\ref{unit} with $L_0=L-e$, $H_0=H+e$.
+Write the diagonal entries as $1+x_i$ with $|x_i|\le e$.
+For each pair of axes the shorter sum or difference has
+value at most $2.06<H-e$. Hence these three exhaust the
+measurements near $L$. Index a pair by its missing coordinate
+$i$. Write $\alpha_i$ for the short deviation and $v_i$
+for its partner's deviation from $H$. Then
+\[
+ X=\sum_i x_i,\quad s_i=X-x_i,\quad
+ b_i=2(|G_{jk}|-c)=s_i-\alpha_i,\quad
+ v_i=s_i+b_i,\qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Here $|\alpha_i|\le e$ and $v_i\ge-e$, even if a long pair
+is absent from the first nine.
+
+\pg
+\section{Which sign can intervene?}\label{sign}
+
+The magnitudes of all off-diagonals lie in $[.08,.185]$.
+The least eigenvalue is at least $.97-2(.185)=.60$, so
+coordinate square sum at least four costs at least $2.4>H+e$.
+Using coordinate signs, make the three entries all positive
+or all negative according to their product.
+
+\op{Positive product}
+A triple costs at least $3-2c-12e>H+e$. This uses the
+diagonal errors $e$ and off-diagonal errors $3e/2$. Thus
+all three longer pairs are measured and $|b_i|\le e$.
+The error is at most $e$. Increasing a single diagonal
+of $\Qp(c)$ by $e$ attains $e$. A basis using a non-axis
+column has diagonal discrepancy at least $L-e-1\ge.69$.
+Signed permutations retain the diagonal error.
+
+\op{Negative product}
+Only the triple $(1,1,1)$ can compete with the longer pairs.
+The other triples cost at least $3+2c-12e>H+e$. The special
+triple's deviation from $H$ is
+\[
+              w=X-\sum b_i-8t=\sum\alpha_i-X-8t .
+\]
+All four of $w,v_1,v_2,v_3$ must be at least $-e$, with at
+least three at most $e$. The inequality $v_i\ge-e$ gives
+$\alpha_i\le\min(e,2s_i+e)$. Hence
+\[
+     8t-e\le\sum\alpha_i-X
+         \le 3e+\min(0,4X)-X\le3e.
+\]
+It follows that $e\ge2t$. Equality forces $X=0$, all
+$\alpha_i=e$, then $s_i\ge0$ for every $i$. As their sum is
+zero, all $x_i$ vanish and every magnitude is $1/8$.
+This proves the exact class assertion and identifies the
+only opposite class at the jump.
+
+When $t=0$ the negative reference is available, so the
+diagonal errors $e$ and off-diagonal errors $3e/2$ give
+$E\le3e/2$ for either sign of the product. This bound is
+attained at $\Qm(1/8)$ by adding $e$ to diagonals
+one and two and subtracting $3e/2$ from entry 12 and its
+transpose. The short deviations are $-e,e,e$ in some order,
+the long ones $5e,e,e$ and the triple gives $-e$. Its largest
+off-diagonal magnitude forces the claimed error against both
+references, using the column test above.
+
+\pg
+\section{The size of the jump}\label{sizejump}
+
+Suppose $t>0$, $e\ge2t$ and the product is negative.
+Then the best error equals $2c+b_*/2$ for $b_*=\min_i b_i$.
+Indeed one can place the sole negative sign on the smallest
+magnitude, while at least one sign must differ under any
+signed permutation. This discrepancy is larger than all
+remaining errors and smaller than the cost of a non-axis
+column. It also exceeds the positive-product bound.
+
+Since $w\ge-e$ and $|\alpha_i|\le e$, we have $X\le4e-8t$
+and
+\[
+          3b_*\le\sum b_i\le X+e-8t\le5e-16t .
+\]
+Two longer pairs at least, say 2 and 3, satisfy $v_i\le e$.
+Using $\alpha_1\le e$ gives
+\[
+           2X=\sum s_i\le3e+b_1-b_2-b_3 .
+\]
+Together with $\sum b_i\le X+e-8t$ this gives the second bound
+\[
+               7b_*\le b_1+3b_2+3b_3\le5e-16t.
+\]
+
+\op{Equality}
+Take $b$ to be the lesser of the two bounds on $b_*$.
+Then $-e\le b\le e$. Make all three off-diagonals
+$-(c+b/2)$. Use the following diagonal changes.
+\[
+ (x_1,x_2,x_3)=
+ \begin{cases}
+  (e+b,e+b,e+b)/2 & b\le0,\\
+  (e-3b,e+b,e+b)/2 & b\ge0.
+ \end{cases}
+\]
+For $b\le0$ the shorter pair deviations are all $e$ and
+the longer ones $e+2b$. For $b\ge0$ the shorter deviations
+are $e,e-2b,e-2b$ and the longer ones $e+2b,e,e$.
+In both cases $w=-e$. These matrices obey the positive
+lower eigenvalue bound in Section~\ref{sign}. The observed
+deviations fit, including at the last tie. This proves the
+nine-pair formula. At the first admitted error $e=2t$ the
+value $b=-2t$ gives $2c-t=1/4+t$.
+
+\pg
+\section{The tenth pair and real inputs}\label{real}
+
+For ten pairs the negative product is impossible. Indeed all
+three longer pairs cost at most $H+5e$, and the competing
+triple costs at most $H-8t+6e$. Along with the six earlier
+pairs these give ten values at most $2.46$. The tenth must
+be at least $3-2c-e\ge2.69$. For the positive product we
+already have $E\le e$. Increasing one diagonal by $e$ still
+attains equality. Every shortest triple contains that axis,
+and larger coordinate square sums cost at least
+$4(1-2c)>3-2c+e$ for this positive diagonal perturbation.
+This finishes Theorem~\ref{jump}.
+
+\op{What can be computed from successive approximations}
+Suppose the only information about the exact nine-pair target
+is an oracle returning values within any requested positive
+tolerance. Even given the family and the promise of a finite
+nonempty inverse, no algorithm can always produce a strictly
+positive safe radius and a finite linear multiplier for these
+bases from such input alone. The error is measured against
+the exact answers to the given target. An extra reference
+at a nearby parameter would change the question.
+
+To see this, run the algorithm at $c=1/8$ with rational replies
+having slack at every request. If its outputs are themselves
+approximation procedures, ask for enough digits to bound the
+radius strictly from below and the multiplier from above.
+Only a finite transcript has been used. The very same replies
+fit some $c=1/8+t$ for arbitrarily small $t>0$. The fixed
+rival $\Qm(1/8)$ then has $D=2t$ and $E=1/4+t$. It violates
+any such common guarantee as $t$ tends to zero.
+
+This obstruction concerns what the input specifies. Exact
+rational or algebraic encodings permit the comparison with
+$1/8$. The companion \emph{Counting and stability for finite
+spectra of flat tori} (\texttt{paper.pdf} in this edition)
+gives general procedures when exact
+comparisons are available. The tenth pair gives a common
+radius and multiplier here even with the original input model.
+
+\pg
+\section*{Appendix. When the parameter reaches its limit}
+
+Return to the first example and eighteen observations. Fix $0<a\le1$
+and allow $t$ to vary. How large can $E$ be when $D\le e$?
+For $0<e\le.001$ put
+\[
+     b=7e-a/25,\qquad P_*=\min\{b,b/3,e\}.
+\]
+The exact maximum is
+\[
+ \begin{cases}
+     (4/a-1/2)e,&e\le a/200,\\[2pt]
+     1/50+P_*/2,& e\ge a/200.
+ \end{cases}
+\]
+For $a\ge1/5$ only the first case occurs.
+For $a=.01$ it grows from $.019975$ at $e=.00005$
+to just $.0205$ at $e=.001$. The slope $399.5$ below $e=.00005$ reflects
+the freedom to increase $t$ until it reaches $.01$.
+
+\op{Upper bound}
+Section~\ref{nine} proves the first case. In the second, the
+proposed value is at least $.02-e/2>3e/2$. We need only
+control the small edge when $p'<0$. In the notation of
+Section~\ref{recognize}, Section~\ref{nine} gives
+$2at+P\le3e+(s+u)/2-|u|\le3e+s/2$. With $s\le e-|P|$ this
+becomes
+\[
+             2at+P+|P|/2\le7e/2 .
+\]
+Since $P/2$ and $3P/2$ are at most $P+|P|/2$, and $P\le e$,
+$2t+P/2$ is at most the least of
+\[
+     2(1-a)t+7e/2,\qquad
+     2(1-a/3)t+7e/6,\qquad 2t+e/2 .
+\]
+Each expression is nondecreasing in $t$. At $t=.01$ their
+minimum is the second answer above.
+
+\op{Attainment}
+Take $t=.01$, $P=P_*$ and $h=(e-|P|)/2$. Here $-e\le P\le e$.
+Choose
+\[
+ (x_1,x_2,x_3)=(h,h,-h),\qquad
+ (p',q',r')=(-t-P/2,q-e/2,r-e/2).
+\]
+The first eight errors are at most $e$. The longer $r$ pair
+has value $H-e$. The triple costs
+$H-e+(7e/2-a/50-P-|P|/2)\ge H-e$.
+The row bounds and the basis test of Sections~\ref{recognize}
+and~\ref{nine} apply since the entry error is at most $.0205$.
+Thus $D=e$ and $E=.02+P/2$, as required.
+
+\op{Checks and disclosure}
+The program \texttt{witnesses.py} verifies the displayed
+witnesses, including those of the appendix, by rational
+arithmetic. The proofs above are independent
+of the program. The author used AI assistance in research,
+proofs, programming, writing and testing. Review was internal
+and AI-assisted. There is no independent human referee report.
+
+\end{document}

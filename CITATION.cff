@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the author, title and version. The edition also contains the companion articles What one more eigenvalue can tell us and Two flat four-tori with a sharp error bound; identify the individual article when appropriate."
+title: "Counting and stability for finite spectra of flat tori"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Three articles with exact examples on inverse spectral problems for real flat tori. A bound depending only on the dimension counts the isolated solutions of any finite prefix of the spectrum and the classes sharing an entire spectrum. The main article gives the optimal local error multiplier, the largest noise radius with a finite multiplier, and the linear and square-root regimes at prescribed volume. The companion What one more eigenvalue can tell us shows in a rank-three example how a nineteenth measurement lowers the sharp error factor from 399.5 to 3. The companion Two flat four-tori with a sharp error bound proves an optimal error bound for an isospectral pair of four-tori for every even parameter d >= 546, with exact constants for d = 898 and d = 8026. The proofs are in the articles; the programs check finite examples in exact arithmetic. AI systems assisted with the research, writing and internal review. There is no independent human referee report."
+keywords:
+  - "spectral geometry"
+  - "flat tori"
+  - "inverse spectral problems"
+  - "positive quadratic forms"
+  - "stability"
+preferred-citation:
+  type: unpublished
+  title: "Counting and stability for finite spectra of flat tori"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"

@@ -1,0 +1,1391 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.26in,vmargin=1.08in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Counting and stability for finite spectra of flat tori},
+ pdfauthor={bigjokker},pdfsubject={Stability from finite spectra of real flat tori},
+ pdfkeywords={flat tori, inverse spectral problems, spectral geometry, positive quadratic forms, stability}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Finite spectra of flat tori\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.34}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\titleblock}[1]{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \enspace$\cdot$\enspace 26 December 2026\par}
+\end{center}}
+\begin{document}
+
+\newcommand{\D}{D_y}
+\newcommand{\E}{E_y}
+\newcommand{\G}{\GL_n(\Z)}
+\newcommand{\ph}{\Phi_m}
+\newcommand{\Cstar}{C_*}
+\newcommand{\maj}{\mathcal M}
+\newcommand{\Rmin}{\Delta_{\maj}}
+\newcommand{\maxn}[1]{\|#1\|_{\max}}
+\titleblock{Counting and stability for finite spectra\\of flat tori}
+
+\noindent
+How many flat tori can fit a finite list of eigenvalues? If only
+finitely many fit, what is the largest possible error in recovering
+a torus from an inexact list? We give explicit bounds for both
+questions. The bound on the number of isolated answers depends only
+on dimension. For lists in a fixed rational grid the same is true
+of a guaranteed noise radius measured in grid units. Inside that
+radius the \emph{best local} linear estimate holds.
+
+\op{A small example}
+Hear five positive eigenvalues of the square torus in units of
+$4\pi^2$. The list is $1,1,1,1,2$. An error of at most $0.01$
+in each entry permits an error of exactly $0.015$ in a suitable
+basis of the frequency lattice. At tolerance $0.6$ the worst
+error jumps to $1.6$. At $0.7$ there is no finite bound.
+Section~\ref{square} gives the full calculation by hand.
+
+\op{How the argument works}
+A sufficiently long integer vector has three strictly shorter
+witnesses which determine its squared length by a linear identity.
+We use this twice. Recording the first new quadratic measurements
+determines every isolated answer up to a finite choice. For noisy
+data one first corrects a bounded list of short tests, then uses
+the identity in both directions to control the entire measurement.
+
+\op{What volume changes}
+Prescribing volume can isolate a solution even when the exact
+length conditions leave a free direction. The sharp local exponent
+is then either one or one half. We give the leading constants
+and the exact worst error near the threshold where estimation
+becomes impossible.
+
+\op{Reading guide}
+Sections~\ref{notation}--\ref{shortcount} concern counting.
+Sections~\ref{local}--\ref{families} treat stability without
+volume. Sections~\ref{volume}--\ref{edgeexamples} cover prescribed
+volume. The proofs require no computational tables. Two companion
+articles work out the constants in dimensions three and four.
+
+\pg
+\section{Measurements and main bounds}\label{notation}
+Write $G[v]=v^t Gv$ for a real positive definite $n$ by $n$
+Gram matrix. On a flat torus with frequency lattice of Gram $G$,
+the positive eigenvalues on functions are $4\pi^2 G[v]$ for
+$0\ne v\in\Z^n$. The volume is $(\det G)^{-1/2}$. Use one
+representative per pair $\{v,-v\}$, including every multiple.
+Let $\ph(G)$ list the first $m$ values with repetitions. For $N$
+positive entries in units of $4\pi^2$ take $m=\lceil N/2\rceil$.
+Deleting the second copy of each pair preserves the sup distance
+between two such lists even at an odd cutoff.
+
+For target $y=\ph(Q)$ let $Y=y_m$. Unless stated otherwise, the
+inverse consists of all positive definite real solutions modulo
+integral change of basis. For a finite inverse fix one matrix
+$Q_i$ for each class. Put
+\[
+ \D(G)=\|\ph(G)-y\|_\infty,\qquad
+ \E(G)=\min_{i,\,U\in\G}\maxn{U^tGU-Q_i}.
+\]
+Here $\maxn{\cdot}$ is the largest absolute entry. The reference
+bases stay fixed. Changing them can change a constant. The minimum
+exists since bounded diagonals allow only finitely many columns
+for $U$. If both lists fit a common set of observations within
+$\eps$, the triangle inequality gives $\D\le2\eps$.
+
+\begin{thm}\label{master}
+In dimension $n\ge2$ put
+\[
+ d=n(n+1)/2,\quad D_0=n^d(n!)^{n+1},\quad \maj=16d^2D_0 .
+\]
+The number of isolated inverse classes is at most
+$n^{O(n^2)}$, also at prescribed volume.
+Section~\ref{integer} gives an explicit integer bound.
+
+Without prescribed volume, if the inverse is finite, the optimal
+local multiplier $\Cstar=\limsup_{\D\to0^+}\E/\D$ is positive,
+rational and attained along a ray. For $qy\in\Z^m$ with positive
+integer $q$,
+\[
+          \D(G)<1/(q\maj)\quad\Longrightarrow\quad
+          \E(G)\le\Cstar\D(G).
+\]
+With the reference bases of Section~\ref{frame},
+$\Cstar\le n^2dD_0$. The local assertions hold also for arbitrary
+real $y$, with the radius in Section~\ref{fit}.
+\end{thm}
+
+\pg
+\section{Three shorter measurements}\label{red}
+
+We give two versions of one observation. For a vector $v$ let
+$L_v=vv^t$, the linear measurement by trace pairing.
+
+\begin{lemma}\label{desc}
+If $w\equiv v\bmod 2$ has $G[w]<G[v]$, all three terms on the
+right in
+\[
+  L_v=2 L_{(v+w)/2}+2 L_{(v-w)/2}-L_w
+\]
+come from strictly shorter vectors. A zero vector may be used
+with value zero. In particular, if $|G(v,e_i)|>G[e_i]$ for
+some coordinate, take the signed axis $u=\pm e_i$ with
+$G(v,u)>G[u]$. Then
+\[
+             L_v=2L_{v-u}+2L_u-L_{v-2u}.
+\]
+\end{lemma}
+\begin{proof}
+The triangle inequality handles the midpoints. In the coordinate
+case expand $G[v-2u]<G[v]$. Both identities follow by expansion.
+\end{proof}
+
+\op{The Voronoi region}
+Write $V_P$ for the closed cell of zero for a form $P$ on
+$\Z^n$. Its translates cover space by choice of a nearest
+point. They have disjoint interiors and the cell is bounded,
+since coordinate rounding gives a uniform bound on the
+distance to a nearest point. Its volume in lattice units
+is therefore one. Use the norm with unit ball $2V_P$,
+\[
+   \nu_P(x)=\max_{w\in\Z^n\setminus\{0\}}
+                  \frac{|P(x,w)|}{P[w]},
+   \qquad
+   \nu_P(x)\le\sqrt{P[x]/h},\qquad
+   h=\min_{w\ne0}P[w].
+\]
+Indeed the rightmost bound is Cauchy's inequality. The
+maximum exists since for fixed $x$ these ratios tend to
+zero as $w$ grows. Expanding $P[x-2w]\ge P[x]$ for all $w$
+gives exactly $\nu_P(x)\le1$.
+
+For an integer $v$, belonging to $2V_P$ means being shortest
+in its parity class. In particular every row $L_v$ outside
+that body is a combination of three strictly shorter rows.
+Iteration terminates since a bounded ellipsoid contains
+only finitely many lattice points. It follows that the rows
+from $2V_P$ span all symmetric matrices. Indeed every row
+lies in their span, including the coordinate rows and the
+rows from sums of two coordinate vectors.
+
+\pg
+\section{Recording only new rows}\label{record}
+
+For this section work on the lattice itself, in any coordinates.
+Begin with the zero subspace $W$ of symmetric matrices. Repeatedly
+record a shortest vector $v$ among those with $G[v]\le Y$ and
+$L_v\notin W$, then enlarge $W$ by its row. Stop when none
+remains. Record the end of the sequence too. Ties can be broken
+arbitrarily. There are at most $d$ steps, each increasing the
+dimension by one. Include all vectors through $Y$ as candidates,
+even those beyond the observed portion of the final tie.
+
+\begin{lemma}\label{decode}
+With the ambient lattice specified, the ordered vectors determine
+their squared lengths from $y$. Each vector is shortest in its
+class modulo twice the lattice.
+\end{lemma}
+\begin{proof}
+At any stage the earlier values determine the functional on $W$.
+Subtract, from the list strictly below $Y$, one copy of the value
+of each sign pair whose row lies in $W$ and whose value is below
+$Y$. This operation is well defined for a realized record. In
+particular the set being subtracted is the same for any two
+realizations of that record so far. Its finiteness follows from
+positive definiteness in either realization. If a next vector is
+recorded, its value is the smallest remaining one, or $Y$ if the
+remainder is empty. This proves the first assertion by induction.
+For the second, a shorter vector of the same parity would express
+the new row in terms of strictly shorter ones by Lemma~\ref{desc}.
+All those rows already lie in $W$.
+\end{proof}
+
+\op{The meaning of stopping}
+At the end all rows through $Y$ lie in $W$ and their values
+are fixed. Locally the whole affine space of symmetric forms
+with those values is exact. Indeed an open gap separates $Y$
+from the next shell and a small matrix change gives a uniformly
+small \emph{relative} change on every nonzero vector. Only
+finitely many integral images of a given Gram meet any compact
+positive definite set, by the column bound. Thus an isolated
+answer without prescribed determinant must have $d$ recorded
+rows. The converse fails at partial ties. For $y=(1,1)$ the
+binary matrices with diagonal $1,1$ and off-diagonal
+$0\le b\le1/2$ all fit. At $b=1/2$ the unseen third pair
+completes the record. Theorem~\ref{countall} bounds even all
+answers with full records. For a complete spectrum continue
+until the rows span, using finite subtractions at each step.
+
+\pg
+\section{One matrix records all the choices}\label{count}
+
+If $v_1,\ldots,v_s$ is a record, put
+\[
+       S=\sum_{i=1}^s(s+1-i)L_{v_i}
+        =\sum_{k=1}^s\sum_{i=1}^k L_{v_i}.
+\]
+We keep the ambient lattice and $s$, but can now discard
+the ordered tuple. Different ways of breaking a tie need
+not pick the same $S$.
+
+\begin{lemma}\label{greedy}
+Consider two answers in common lattice coordinates having
+records of the same size and same matrix $S$. Either record
+is valid for both answers. The recorded values on that common
+tuple therefore agree.
+\end{lemma}
+\begin{proof}
+For one Gram $G$ the greedy choice minimizes the cost
+$\sum_{i\le k} G[v_i]$ among \emph{all} ordered independent
+$k$-tuples of rows, for each $k\le s$. Indeed the $i$th
+chosen value is the least threshold at which the rows up
+to that value have rank at least $i$. No independent tuple
+sorted by value can have a smaller $i$th entry.
+
+Evaluate the other record in $G$ in its given order.
+Each prefix cost is at least its greedy minimum.
+But the sum of all these costs is $\tr(GS)$ for either
+record. Therefore every prefix is minimal. Its next row
+is a cheapest extension, since any cheaper choice would
+lower that prefix cost. The successive costs agree term by
+term in $G$, including any ties. In particular all rows are
+through the cutoff. They span the same final space, whose
+dimension is the rank through that cutoff. Thus the other
+record is valid in $G$. Interchanging the roles gives the
+same conclusion, and Lemma~\ref{decode} determines the
+values from the common list.
+\end{proof}
+
+The recorded vectors of an isolated answer span the underlying
+$n$-space. Otherwise all vectors through $Y$ lie in their proper
+span, and a small real shear fixing it pointwise preserves
+determinant and the list. This gives a continuum of classes.
+For an entire spectrum the record ends at $s=d$ and also spans
+the underlying space.
+
+\op{A collision inside a tie}
+In the even-sum sublattice of $\Z^4$ group the twelve shortest
+pairs $e_i\pm e_j$ by the matchings $12|34,13|24,14|23$. Each
+group has row sum $2I$. Give them weights $(0,2,4,6)$,
+$(1,3,5,7)$ and $(0,8,9,10)$ in that order, each list in the
+order $e_i-e_j,e_i+e_j,e_k-e_l,e_k+e_l$ for the matching $ij|kl$. Interchange the
+first two weight lists. In each case the ten positive weights
+give independent rows in descending order. Indeed in a dependence
+opposite signs at each edge have equal coefficients by the
+off-diagonals. The four diagonal equations then force opposite
+edges to have equal coefficients. Two different matchings miss
+an edge, leaving no dependence. Both records have the same $S$.
+
+\pg
+\section{An explicit bound on the number of answers}\label{integer}
+
+Put $d=n(n+1)/2$. For $n\le s\le d$, define
+\[
+ \begin{split}
+  a_n(t)&=\sum_{j_1\cdots j_n=t}\prod_{i=1}^n j_i^{\,i-1},\\
+  B_{n,s}&=(1+s(s+1))^d \sum_{t=1}^{n!} a_n(t)t^{n+1}.
+ \end{split}
+\]
+The sum defining $a_n$ uses positive integers. It counts
+index $t$ superlattices of $\Z^n$. Dualize and count triangular
+Hermite forms, with $i-1$ residues modulo $j_i$ for pivot $i$.
+
+\begin{thm}\label{countall}
+There are at most $B_{n,d}$ isolated answers without volume
+and at most that many classes sharing any entire spectrum.
+At prescribed volume there are at most
+$\sum_{s=n}^d B_{n,s}+B_{n,d-1}$ isolated answers.
+All these bounds are $n^{O(n^2)}$.
+\end{thm}
+\begin{proof}
+Choose $n$ recorded vectors with largest absolute determinant
+$t$. Their symmetric convex hull lies in $2V_G$ and has volume
+$2^nt/n!$ in lattice units. Thus $t\le n!$. Use these vectors
+as coordinates. The lattice is now $\Gamma\supseteq\Z^n$ of
+index $t$, and every recorded vector has coordinates in
+$[-1,1]$ by Cramer's rule.
+
+For $\Gamma=A\Z^n$ the matrix $S$ belongs to
+$A\operatorname{Sym}_n(\Z) A^t$. This lattice contains
+$\operatorname{Sym}_n(\Z)$ and has index $t^{n+1}$ over it.
+Indeed congruence has absolute determinant
+$|\det A|^{n+1}$ on symmetric matrices. This follows on
+diagonal matrices by multiplication and on orthogonal ones
+by preservation of the Frobenius norm, hence in general by
+singular value decomposition. Each entry of $S$ has absolute
+value at most $s(s+1)/2$. Counting entries in the upper
+triangle separately in each coset gives $B_{n,s}$ possibilities
+for $(\Gamma,S)$.
+
+By Lemma~\ref{greedy} each such choice fixes one common
+tuple of measurements. For $s=d$ this determines the Gram.
+For $s<d$ only prescribed determinant can isolate an answer.
+The level of determinant in the affine space of measurements is
+taken in these same coordinates, with the fixed lattice volume
+factor included. On a line strict concavity of log determinant
+allows at most two points. In higher dimension any regular
+level is locally a manifold of positive dimension. A critical
+point is the unique maximum. Finally $a_n(t)\le t^{2n-2}$ by
+counting pivots and residues, proving the stated order.
+\end{proof}
+
+\pg
+\section{A second count for small dimensions}\label{shortcount}
+
+The weighted matrix avoids recording a separate lattice vector
+for each new measurement. For small $n$ it can still be less
+expensive to record the vectors. Here is a bound one can use
+in place of $B_{n,s}$, also separately for each $t$ in its sum.
+Put
+\[
+  b_n(t)=\frac{(2t+1)3^{n-1}-2n-1}{2},\qquad
+  (b)_l=b(b-1)\cdots(b-l+1),\quad (b)_0=1 .
+\]
+Then for $n\ge2$ use
+\[
+   A_{n,s}=\binom{s}{n}
+          \sum_{t=1}^{n!-1} a_n(t)(b_n(t))_{s-n}.
+\]
+The factor in front specifies the positions of the $n$ frame
+vectors in order. At most $3^n$ points of $[-1,1]^n$ are
+integral. In every other coset at least one coordinate has
+only two choices. Subtract zero and the $2n$ signed axes
+and divide by two. This gives $b_n(t)$ possible further
+sign pairs. A recorded pair cannot occur twice.
+
+\op{Why the last index drops out}
+Equality $t=n!$ forces $2V_G$ to equal the symmetric convex
+hull of the $n$ frame vectors, by equality of volumes.
+In dimension at least three that hull has simplex facets
+of dimension at least two. Yet every facet of the cell is
+centrally symmetric. In fact the facet equidistant from zero
+and a particular lattice point is the intersection of two
+cells which are interchanged by reflection in the midpoint.
+That intersection is centrally symmetric.
+
+In two dimensions, an index-two extension would contain half
+an axis or half the sum of the axes. In the former case a
+recorded vector has zero parity. In the latter they have
+the same parity. Both are impossible. A recorded vector
+minimizes its parity, and for two nonopposite minimizers
+of one parity both midpoints have strictly smaller norm.
+Their rows and the first minimizer would already span the
+second row.
+
+In fact every two vectors in a full binary record form a
+basis, since all three minors have magnitude one. The third
+vector has both coefficients equal to $\pm1$ in the first
+two. Up to signs there is one ordered record, hence at most
+one full-record answer, even though $A_{2,3}=6$.
+
+\pg
+\section{The best small-error multiplier}\label{local}
+
+Assume a nonempty finite inverse without prescribed volume.
+At one reference $Q$ use the sets of sign pairs
+\[
+ A=\{v:0<Q[v]<Y\},\qquad B=\{v:Q[v]=Y\},\qquad j_*=m-|A|.
+\]
+For symmetric $H$ order the values $H[v]$ on $B$ as $b_{(j)}$.
+Define
+\[
+ \rho_Q(H)=\max\left\{\max_{v\in A}|H[v]|,\,|b_{(1)}|,\,|b_{(j_*)}|\right\},
+ \qquad
+ g_Q(H)=\min_{U\in\Aut(Q)}\maxn{U^tHU}.
+\]
+Here the first maximum is zero for empty $A$, and $\Aut(Q)$
+consists of the integral changes of basis preserving $Q$.
+
+\begin{lemma}\label{localformula}
+For all sufficiently small increments $H$,
+$\D(Q+H)=\rho_Q(H)$ and $\E(Q+H)=g_Q(H)$.
+\end{lemma}
+\begin{proof}
+Uniform relative bounds keep higher shells out. There are
+finitely many lower shells, and one can keep their strict
+order. Within the last shell, only the first $j_*$ perturbed
+values count. For the second assertion, a uniform lower bound
+$G\succeq a I$ and a candidate error at most $b$ give
+\[
+       \|Ue_j\|_2^2\le(\max_{i,l}(Q_i)_{ll}+b)/a.
+\]
+The identity gives a common initial bound nearby, leaving finitely
+many maps. Those with a positive error at the center cannot
+minimize sufficiently close to it. The remaining maps are
+precisely the automorphisms.
+\end{proof}
+
+For $J\subseteq B$ of size $j_*$ put
+\[
+ P_J=\{H:\ |H[v]|\le1\ (v\in A),\
+            H[v]\ge-1\ (v\in B),\ H[v]\le1\ (v\in J)\}.
+\]
+The set $\rho_Q\le1$ is the union of these polyhedra. The lower
+bound on \emph{all} of $B$ is needed even if one entry of that
+shell is heard. Each $P_J$ is bounded. A nonzero recession
+direction would give $\rho_Q=0$ and an interval of exact answers
+by Lemma~\ref{localformula}, impossible for a finite inverse.
+
+\pg
+\section{Choosing a coordinate frame for the estimates}\label{frame}
+
+Return to a positive form $P$ in lattice coordinates. We use
+a \emph{real} auxiliary basis $B$ of largest absolute determinant
+among frames in $2V_P$. Existence follows by compactness.
+With $\nu=\nu_P$ and $T=|\det B|$,
+\[
+       T\le n!,\qquad \|B^{-1}x\|_\infty\le \nu(x).
+\]
+Use the same volume and column replacement arguments as for the
+integral frame in Section~\ref{integer}. This basis is only for
+estimates. All measurements still use the original lattice.
+
+\op{Integral determinants in real coordinates}
+For a symmetric $H$, take the diagonals and twice the
+off-diagonals of $B^tHB$ as a vector $X_H$ with $d$ entries.
+For $z=B^{-1}v$ the row evaluating $H[v]$ has entries
+$z_i^2,z_i z_j$ and Euclidean norm at most $\|z\|_2^2$.
+For any $d$ such rows from integer $v$ the determinant,
+multiplied by $T^{n+1}$, is integral. This follows by the
+congruence determinant of Section~\ref{integer} on changing
+back to the original doubled coordinates. It holds also for
+signed rows. Moreover
+\[
+   |H(x,w)|\le n\|X_H\|_2\,\nu(x)\nu(w),
+\]
+by the Frobenius norm bound in the $B$ basis.
+
+\op{Integral bases for reporting errors}
+One can choose a lattice basis $b_i$ with $\nu(b_i)\le n$.
+Take independent lattice vectors $u_i$ in $2V_P$, for example
+minimizers in the parity classes of the original coordinate
+vectors. In the lattice intersected with their successive
+real spans, take $b_i$ projecting to a generator of the next
+infinite cyclic quotient. With a choice of sign it has the form
+\[
+            b_i=u_i/m_i+\sum_{j<i} c_j u_j,\qquad m_i\in\Z_{>0}.
+\]
+Reduce each $c_j$ to $[-1/2,1/2]$ by subtracting $u_j$ multiples.
+The bound follows by the triangle inequality. Use any such basis
+of each reference for the uniform multiplier bound below.
+
+\pg
+\section{Computing the multiplier}\label{multiplier}
+
+Define
+\[
+    C_0=\max_{i,J}\ \max_{H\in P_J(Q_i)}g_{Q_i}(H).
+\]
+A maximizing direction exists. It is nonzero and has
+$\rho_{Q_i}=1$ by homogeneity. Thus $\Cstar\ge C_0$. We prove
+equality for arbitrary rivals in Section~\ref{lift}.
+
+\op{Rational linear programs}
+Every transformed entry, with either sign, is an integer linear
+functional of the matrix entries. Select one such signed entry
+for every automorphism. Maximize $z$ on $P_J$ subject to $z$
+being at most every selected entry. Take the largest optimum
+over all selections. For fixed $H$ one can select a largest
+entry independently for each automorphism, which proves this
+procedure exact. All linear programs have rational coefficients,
+even for irrational references. A rational direction realizes
+the maximum.
+
+\op{A bound for the bases of Section~\ref{frame}}
+At $P=Q$ discard from $P_J$ the constraints with $\nu_Q(v)>1$.
+The remaining polyhedron is bounded. A recession direction
+vanishes on the retained rows of $A$. By Lemma~\ref{desc}
+and induction on $Q[v]$ it then vanishes on every row of
+$A$ and every discarded row of $B$ in Section~\ref{local}.
+It would therefore be a recession direction of the original
+bounded system.
+
+Use the real frame of Section~\ref{frame}. Each retained row
+has Euclidean norm at most $n$. At a vertex Cramer's rule
+gives
+\[
+  \|X_H\|_2\le d(n!)^{n+1} n^{d-1}= dD_0/n ,
+  \qquad D_0=(n!)^{n+1}n^d .
+\]
+Indeed each dual basis vector for the active system has norm
+at most $n^{d-1}$ divided by the absolute determinant, by
+Hadamard's inequality with a unit row. The right sides have
+size one. Convexity extends this bound to the whole polytope.
+In a reporting basis with $\nu_Q(b_i)\le n$ every entry of
+$H$ is therefore at most $n^2dD_0$ in absolute value. The
+identity comparison gives the claimed bound on $C_0$.
+
+\op{Where automorphisms help}
+For the hexagonal Gram with diagonal one and off-diagonal $1/2$,
+take $y=(1,1,1)$. The three shortest directions are
+$e_1,e_2,e_1-e_2$. A fixed basis gives multiplier $3/2$ for the
+off-diagonal. Their automorphisms permit any two sides as basis.
+Order the three perturbations $a\le b\le c$ and use the extreme
+sides. The new off-diagonal error is $|a+c-b|/2\le1/2$ when
+all three errors are at most one. Uniform scaling gives multiplier
+one, the exact answer. Uniqueness follows by plane reduction as in
+Section~\ref{square}.
+
+\pg
+\section{Correcting a finite set of measurements}\label{fit}
+Set
+\[
+ \Rmin(y)=\min_{\substack{c\in\Z^m,\ \|c\|_1\le\maj\\c\cdot y\ne0}}
+                         |c\cdot y|.
+\]
+This positive number is at most $y_1$. It is at least $1/q$ for
+$qy$ integral. The following argument also applies to any
+nondecreasing positive target for which a nearby rival exists.
+
+Take any positive definite rival $P$ with
+$e=\D(P)<\Rmin(y)/\maj$. Choose representatives
+$v_1,\ldots,v_m$ realizing $\ph(P)$ in order, resolving ties
+arbitrarily. Put $a=\sqrt{1+1/d}$, write $\nu=\nu_P$ and
+seek a symmetric $F$ satisfying, on the finite set of nonzero
+lattice pairs with $\nu(v)\le a$,
+\[
+ \begin{array}{ll}
+ F[v_i]=y_i & \text{for selected pairs in the set},\\
+ F[v]\ge Y  & \text{for all other pairs in the set}.
+ \end{array}                                                     \tag{1}
+\]
+At $P$ the maximum violation is at most $e$.
+
+\begin{lemma}\label{box}
+System (1) has a solution with
+$\|X_F-X_P\|_2\le 3dD_0 e/n$ in the frame of Section~\ref{frame}.
+\end{lemma}
+\begin{proof}
+Write (1) as $a_j X\le b_j$, using both signs for an equality.
+Each row has norm at most $R=na^2$. The rows span by
+Section~\ref{red}. Every full minor, multiplied by $T^{n+1}$,
+is integral and has absolute value after multiplication at most
+\[
+                   (n!)^{n+1}R^d < 3D_0 .
+\]
+Minimize the maximum violation or zero. The optimum $\tau\le e$
+is attained by linear elimination. If $\tau>0$, zero belongs
+to the convex hull of the active rows. Otherwise strict
+separation gives a direction decreasing all active violations.
+
+A minimal positive dependence among $s$ active rows has rank
+$s-1$. Any further dependence could eliminate one positive
+coefficient. Extend the span to dimension $d$ by adjoining
+rows of (1). The resulting $d+1$ rows have a dependence given
+by signed maximal minors, zero on the added rows. Multiply by
+$T^{n+1}$ and choose the overall sign. The active coefficients
+$\lambda_j$ are positive integers at most $3D_0$. Thus
+\[
+                   \tau=-\frac{\sum_j\lambda_j b_j}{\sum_j\lambda_j}.
+\]
+The numerator is a nonzero integer combination of the data
+with sum of absolute coefficients at most $3(d+1)D_0\le\maj$.
+This gives $\tau\ge\Rmin(y)/\maj>e$, a contradiction.
+
+\pg
+Let $X_*$ be the nearest feasible point to $X_P$ in the
+Euclidean metric of these coordinates. Then $w=X_P-X_*$
+is a nonnegative combination of independent active normals.
+Indeed a dependence lets us remove one generator while keeping
+coefficients nonnegative. Thus the generated cone is a finite
+union of closed independent cones. If $w$ were outside it,
+separation would give a feasible short step decreasing the
+distance.
+
+Write $w=\sum\lambda_j a_j$ on those independent normals.
+Adjoin further rows of (1) to obtain a basis. By Cramer's
+rule $0\le\lambda_j\le T^{n+1}R^{d-1}\|w\|_2\le
+3D_0\|w\|_2/n$, so
+\[
+ \|w\|_2^2=\sum\lambda_j(a_jX_P-b_j)
+             \le e\sum\lambda_j\le 3ed D_0\|w\|_2/n.
+\]
+This proves the lemma.
+\end{proof}
+
+\section{The same basis works all the way}\label{lift}
+
+\op{Keeping the parity minima inside}
+Set $h=\min_{v\ne0} P[v]$ over integer vectors. By the lemma
+and Section~\ref{frame}, for all real $x,w$,
+\[
+  |(F-P)(x,w)|\le \eta h\,\nu(x)\nu(w),\qquad
+  \eta=3dD_0 e/h<1/(5d).
+\]
+Indeed $h\ge y_1-e>(\maj-1)e$ and $\maj=16d^2D_0$.
+As $h\nu(x)^2\le P[x]$, $F$ is positive definite.
+
+If $x\in 2V_F$ then $|F(x,w)|\le F[w]$ for all nonzero
+lattice vectors $w$. Hence
+\[
+ \frac{|P(x,w)|}{P[w]}\le 1+\eta+\eta\nu(x),
+ \qquad
+ \nu(x)\le\frac{1+\eta}{1-\eta}<a ,
+\]
+using $h\nu(w)\le P[w]$ and then maximizing. The last
+inequality follows from $(a+1)^2<5$ for $d\ge3$ and
+$(a-1)/(a+1)=1/(d(a+1)^2)$. Every integer vector omitted
+from (1) now has three strictly shorter witnesses for either
+form, by Lemma~\ref{desc}.
+
+\pg
+\op{Selected vectors}
+Induct by increasing $P$-length. For a selected vector omitted
+from (1) the three witnesses for $P$ are strictly shorter, hence
+selected or zero. Their $F$-values are already their target
+values. The identity gives $|F[v_i]-P[v_i]|\le5e$.
+Thus $F[v_i]-y_i$ has size at most $6e$ and is an integer
+combination of the data of coefficient norm at most six.
+It must vanish.
+
+\op{Unselected vectors}
+If some unselected pair has $F[v]<Y$, take one of smallest
+$F$-length. It was omitted from (1). Now use the witnesses
+for $F$ instead. All three are selected or zero, giving
+$|F[v]-P[v]|\le5e$. Since $P[v]\ge Y-e$, the positive
+difference $Y-F[v]$ would be at most $6e$, again impossible.
+This rules out every omitted vector, including the unmeasured
+part of a tie.
+
+\op{Interpolation}
+At both endpoints $F,P$ the selected rows are ordered and no
+unselected row precedes the last selected value strictly.
+Linearity preserves all these comparisons. Thus
+\[
+      \ph(F+t(P-F))=y+t(\ph(P)-y),\qquad 0\le t\le1.
+\]
+The argument has proved existence of an exact answer whenever a
+rival lies this close, without any finiteness assumption so far.
+
+Now let the inverse be finite. Carry $F$ into its reference
+basis and write $H$ for $P-F$ in that same basis.
+Lemma~\ref{localformula} applied at small $t>0$ gives
+$\rho_Q(H)=e$. Choose an automorphism attaining $g_Q(H)$.
+Using that one automorphism at $t=1$ proves
+$\E(P)\le C_0 e$. Together with the attaining directions
+of Section~\ref{multiplier} this proves
+$\Cstar=C_0$ and completes Theorem~\ref{master}.
+
+\op{Size and scope}
+In rank two, $\maj=9\,216$. This number is conservative.
+It works even if the measured list is arbitrarily long.
+The guarantee for rational data uses a common denominator,
+with no bound on numerators. For general real input it is
+$\Rmin(y)$ that can be small. Section~\ref{families} explains
+why an algorithm using only increased decimal precision faces
+a genuine obstruction.
+
+\op{A list running beyond the fitted set}
+For $Q=\diag(1,100)$ hear twelve pairs, stopping at the first
+$101$. The multiples of $e_1$ up to $10e_1$ and $e_2$ precede
+it. For $e=1/18\,432$ increase the diagonals by $e/100,e$ and
+put $201e/200$ off the diagonal. The last measured pair shifts
+by $-e$, its partner moves above the cutoff, and the residual
+is $e$. The same rows work throughout the correction.
+
+In rank one the complete formula is
+$\ph([a])=(a,4a,\ldots,m^2a)$ and the optimal multiplier is
+$1/m^2$ at every radius. In higher rank a different phenomenon
+sets the largest radius for any finite linear estimate.
+
+\pg
+\section{A finite system for the whole inverse}\label{atlas}
+
+\op{Reduction}
+Choose a shortest primitive vector and then a shortest primitive
+vector in each successive orthogonal projection. Each choice
+extends a primitive partial basis, meaning one completable
+to an integral basis. On lifting the vectors, subtract
+earlier ones in reverse order to reduce every Gram--Schmidt
+coefficient to $[-1/2,1/2]$. In any rank $s\le n$ this gives
+\[
+ P=U^t\diag(d_i)U,\qquad d_1=h=\min_{v\ne0}P[v],\qquad
+ d_{i+1}\ge 3d_i/4 ,
+\]
+where $U$ is unit upper triangular. The inequality follows by
+lifting one step back and comparing with the previous shortest
+projected vector. Both row and column sums of absolute entries
+in $U^{-1}$ are at most $(3/2)^{s-1}$ by expanding the inverse
+as a geometric sum over increasing index paths. Hence
+$P\succeq (h/K) I$ for $K=3^{n-1}$.
+
+\op{A finite box}
+Put $c=1/K$, $L=\lceil(n+3)m^2/4\rceil$ and choose
+$J\in\Z_{>0}$ with $J^2\ge K\max(nL/2,2m^2)$. On symmetric
+matrices impose
+\[
+ h=G_{11}\ge0,\quad G_{ii}\le Lh,\quad
+ G[v]\ge h\max(1,c\|v\|_2^2)
+       \quad(0<\|v\|_\infty\le J,\ v\in\Z^s).
+\]
+
+\op{Why the box suffices}
+Independently round the coordinates of $Jx$, for any real unit
+vector $x$, to their neighboring integers, preserving their
+means. The resulting $v$ lies in the box and each variance is at
+most $1/4$. The lower bound $G[v]\ge ch\|v\|_2^2$ holds even
+at zero. Taking expectations,
+\[
+ c h J^2\le\mathbb E G[v]\le J^2 G[x]+nLh/4.
+\]
+Thus $G\succeq(ch/2)I$. If $h=0$ this forces $G=0$ by
+the diagonal bounds. Otherwise the minimum is $h$ and vectors
+outside the box cost more than $m^2h$, beyond the first $m$
+pairs by the multiples of $e_1$.
+
+\op{Why these systems suffice}
+If the $m$ selected pairs span rank $s$, each $d_i$ of a
+reduced basis is at most $m^2h$, since some measured vector
+projects nontrivially at each step. Hence
+$G_{ii}\le (1+(s-1)/4)m^2h$ and all inequalities hold.
+If the pairs fail to span, restrict to the intersection of
+the lattice with their span. The same prefix results.
+Conversely a smaller rank can be padded by arbitrarily long
+orthogonal vectors.
+
+Sort the finite box by all weak orderings. We obtain closed
+rational polyhedral cones on each of which $\ph$ is linear.
+Thus the set $\Sigma_s$ of rank $s$ prefixes with the zero apex
+included is a finite union of such image cones over ranks
+$1,\ldots,s$. They are closed by elimination. This construction
+uses the full box only for the finite computation. The radius
+in Section~\ref{fit} remains independent of its size.
+
+\pg
+\section{The largest open noise radius}\label{radius}
+First, finiteness without volume can be tested. A nonzero
+rank-$n$ prefix in $\Sigma_{n-1}$ has infinitely many answers
+by padding. Otherwise, in each full-rank cone its inverse is a
+bounded polytope since $h=y_1$. A segment implies infinitely
+many classes. A finite list of points can be checked for
+duplicates by the column bound of Section~\ref{local}.
+
+\begin{thm}\label{escape}
+For a nonempty finite inverse in dimension $n\ge2$ put
+\[
+       \delta=\dist_\infty(y,\Sigma_{n-1}).
+\]
+One finite multiplier works for all $\D(G)<\delta$. At
+$\D=\delta$ the matrix error is unbounded. For
+$0\le e<\delta$ the envelope
+$F(e)=\sup_{\D(G)\le e}\E(G)$ consists of finitely many
+affine pieces with their domains, allowing jumps.
+\end{thm}
+\begin{proof}
+The minimum distance is attained and positive. It is less
+than $Y$, by comparing with a sufficiently small positive
+rank-one prefix. Pad a nearest lower-rank answer to rank $n$
+with orthogonal directions of squared length tending to
+infinity. Every basis must project nontrivially onto them.
+
+Below $\delta$ every choice of measured vectors spans. Clip
+the full-rank cones at $\D\le\delta$. They are compact and
+uniformly positive since $(Y-\delta)/m^2\le h\le y_1+\delta$.
+The column test restricts the basis choices uniformly to a
+finite set. By further linear comparisons, subdivide so that
+both errors are affine on each polytope.
+
+At every vertex with $\D=0$ also $\E=0$. Thus at positive
+residual the ratio $\E/\D$ is a weighted mean of the ratios
+at positive-residual vertices, with weights proportional to the
+convex coefficients times the vertex residuals. This gives
+the bound. Projecting the polytopes onto the two errors and
+taking the greatest ordinate with abscissa at most $e$ gives
+the last assertion.
+\end{proof}
+
+The best multiplier on the open range is the largest vertex
+ratio on cells meeting $\D<\delta$. Approach a boundary vertex
+from that cell. For a proposed multiplier $C$, the largest open
+radius is the smaller of $\delta$ and the infimum of $\D$ on
+$\D<\delta,\ \E>C\D$. Take closures only after checking the
+strict set is nonempty on that cell.
+
+\pg
+\section{Five entries of the square}\label{square}
+
+Use $Q=I_2$ and $y=(1,1,2)$. The last pair is only part of
+the shell of value two. We claim
+\[
+ F(e)=
+ \begin{cases}
+  3e/2 & 0\le e\le1/2,\\
+  (1+e)/2 & 1/2<e<3/5,\\
+  1+e & 3/5\le e<7/10,\\
+  +\infty & 7/10\le e .
+ \end{cases}
+\]
+In a reduced plane basis write the diagonal $a\le b$ and
+off-diagonal $0\le u\le a/2$. The first three pairs are
+\[
+ \begin{cases}
+     a,b,\min(4a,a+b-2u) & b\le4a,\\
+     a,4a,\min(9a,b) & b\ge4a.
+ \end{cases}
+\]
+For second coordinate one the two smallest values are $b$
+and $a+b-2u$. For second coordinate at least two in absolute
+value the lower bound $4(b-u^2/a)\ge4b-a$ suffices.
+
+In the first case the diagonal errors are at most $e$.
+From $a+b-2u\ge 2-e$ we get $u\le3e/2$, and reduction
+gives $u\le(1+e)/2$. At zero this proves uniqueness. For
+$e<3/5$ take
+$a=b=1+e$, $u=\min(3e/2,a/2)$. Its residual is $e$.
+Any basis using a pair other than $e_1,e_2,e_1-e_2$ has
+a diagonal at least $2a$, by the least eigenvalue $a-u\ge a/2$
+and the value at $e_1+e_2$. Inside those three choices the
+absolute inner product is $u$ or $a-u\ge u$.
+
+In the second case $1-e\le a\le(1+e)/4$, so $e\ge3/5$.
+Until $7/10$, $9a>2+e$ forces $|b-2|\le e$. The bound
+$1+e$ is attained by $\diag(2/5,2+e)$, since every basis
+uses a vector of squared length at least $2+e$. Finally
+$\diag(3/10,L)$ with arbitrarily large $L$ gives
+$(3/10,12/10,27/10)$ at distance $7/10$.
+
+Thus the sharp multiplier $3/2$ works up to the open radius
+$3/5$. The best multiplier on the larger open interval
+$e<7/10$ is $8/3$.
+
+\pg
+\section{Uniform estimates and moving targets}\label{families}
+
+Suppose on a finite union of compact polytopes we have a
+continuous piecewise affine list $y(p)$ with a finite nonempty
+inverse everywhere. Suppose also that specified continuous
+piecewise affine positive definite references $Q_i(p)$ cover
+exactly the answers, allowing coincidences. Compare the rival
+to these matrices at the \emph{same} $p$ used in the residual.
+
+Theorem~\ref{escape} now works in the joint variables $(p,G)$
+with the sharp common open radius
+\[
+           \delta_*=\min_p\dist_\infty(y(p),\Sigma_{n-1})>0 .
+\]
+Indeed the same diagonal and minimum bounds are uniform by
+compactness. Retain every basis choice, including maps which are
+exact only at a crossing. To find the best uniform local
+multiplier, keep only cells meeting zero residual and take the
+largest positive-residual vertex ratio among them. Segments
+from zero to these vertices realize the ratios arbitrarily
+close to zero. All discarded cells have a positive residual gap.
+
+\op{Testing continuation}
+Without given references, take all exact lifts in the full-rank
+cones of Section~\ref{atlas}. Over a parameter piece the graph
+of a lift in a cone is a convex polytope with at most one
+point over each parameter. Hence each lift is affine on its
+projected domain. Subdivide into relatively open cells with
+a constant list of active domains. Their lifts extend to
+the closures.
+
+A common local bound exists in these bases if and only if, at
+every boundary point of every cell, the lifts from that cell
+cover all exact classes there. For necessity keep a missed
+class as the rival and approach through the cell. Its residual
+tends to zero and its matrix error stays positive by the finite
+column bound. For sufficiency apply the joint proof on each
+closed cell with its extended list. The actual boundary list
+can only decrease the error. This criterion is finite by linear
+comparison with all eligible basis changes.
+
+Exact rational or algebraic inputs permit all comparisons.
+The companion on moving lists gives both a failure of continuation
+for which a decimal oracle cannot select bounds, and a unique
+continuous inverse whose uniform multiplier can far exceed all
+pointwise multipliers.
+
+\pg
+\section{Stability at prescribed volume}\label{volume}
+
+For the rest of the paper fix a determinant $\Delta>0$.
+Both the rival and the exact answers must have that determinant.
+Assume $n\ge2$ and a finite nonempty inverse \emph{with this
+restriction}. Reuse $\E$ with these references only. The inverse
+without the restriction may contain whole curves.
+
+Even at fixed volume an isolated answer need not be the only
+kind of answer. For $\Delta=1$ the list $(1,1,1)$ isolates
+$I_3$ locally by equality in Hadamard's inequality. Yet a
+unit hexagonal plane with a third generator at squared height
+$4/3$ admits arbitrary horizontal offsets.
+
+At a reference $Q$ use the following functions on symmetric
+increments.
+\[
+ \ell(H)=\tr(Q^{-1}H),\qquad
+ B(H)=\tr((Q^{-1}H)^2),\qquad
+ p(H)=\rho_Q(H),\qquad g(H)=g_Q(H).
+\]
+$B$ is a positive definite quadratic form, as conjugation to
+$Q^{-1/2}HQ^{-1/2}$ shows. The last two functions are as in
+Section~\ref{local}. Lemma~\ref{localformula} still applies.
+
+\begin{thm}\label{dichot}
+If at some reference a nonzero $V$ has $p(V)=\ell(V)=0$, the
+optimal local exponent in $\E=O(\D^\gamma)$ is $\gamma=1/2$.
+In every other case it is $\gamma=1$. For both alternatives
+the sharp leading constant
+\[
+             \limsup_{\D\to0^+,\ \det G=\Delta}
+                          \frac{\E(G)}{\D(G)^\gamma}
+\]
+is positive and finite. For rational reference matrices the constant
+itself is rational in the linear case and its square is
+rational in the square-root case.
+\end{thm}
+
+\op{Why local estimates suffice}
+If $\D\le e<Y$, the shortest value $h$ satisfies
+$h\ge(Y-e)/m^2$ by the multiples of a shortest vector. In
+the bases of Section~\ref{atlas} all $d_i$ are bounded below.
+Their fixed product bounds each from above. Thus for each
+such $e$ it suffices to consider a compact set of positive
+matrices. A sequence with residual tending to zero has, up
+to bases and subsequence, a limit at an exact reference.
+
+\op{Why a square root enters}
+For $\det(Q+H)=\det Q$ expansion of the log determinant gives
+\[
+         \ell(H)=B(H)/2+O(\maxn H^3).
+\]
+In particular $\ell(H)>0$ for small nonzero increments of fixed
+determinant. This second-order constraint supplies information
+when the first-order measurements vanish.
+
+\pg
+\section{How to obtain the leading constant}\label{cones}
+
+Partition the space of increments into finitely many closed
+polyhedral cones $C$ with common faces by comparing the linear
+functions in $p$ and their negatives. On each cone $p$ is linear
+and nonnegative. Put $Z=C\cap\{p=0\}$. Omit a cone unless
+some $W\in C$ satisfies $\ell(W)>0$.
+
+\op{Restoring the determinant}
+For $0\ne V\in C$ with $\ell(V)=0$ and such a $W$, we can use
+the increments
+\[
+ H=tV+t^2 c(t) W,\qquad t>0,\qquad
+ c(t)\longrightarrow B(V)/(2\ell(W))
+\]
+to keep the determinant exact. Indeed, divide the log determinant
+difference by $t^2$ and extend at zero. The resulting function
+at $t=0$ is $c\ell(W)-B(V)/2$ with positive derivative in $c$.
+The implicit function theorem gives $c(t)>0$ for small $t$.
+The increments remain in $C$.
+
+\op{Cones with a nonzero $V\in Z\cap\ker\ell$}
+Here $\ell\le0$ on $Z$. A positive value on $Z$ would allow
+the correction above with $W\in Z$, producing a curve of exact
+answers at fixed volume and violating finiteness. Consequently
+\[
+ b_C=\max_{H\in C,\ p(H)\le1}\ell(H)
+\]
+is positive and finite by linear programming, since the
+recession cone is $Z$. For a small increment of fixed determinant,
+\[
+       B(H)/2+O(\maxn H^3)=\ell(H)\le b_C p(H).
+\]
+This bounds $H/\sqrt{p(H)}$. Every limit $V'$ of these normalized
+increments lies in $Z\cap\ker\ell$ and satisfies $B(V')\le2b_C$.
+Thus the sharp square-root coefficient from $C$ is
+\[
+ \sqrt{b_C}\ \max_{V\in Z,\ \ell(V)=0,\ B(V)\le2} g(V).
+\]
+Indeed, take a maximizing $V$ with $B(V)=2$ and a maximizing
+$W$ for $b_C$ with $p(W)=1$. The correction above has
+$p(H)=t^2 c(t)$ and realizes the claimed limit.
+
+\pg
+\section{Linear cones and two small examples}
+
+\op{The remaining cones}
+When $Z\cap\ker\ell=\{0\}$, the sharp linear contribution
+is
+\[
+              \max_{V\in C,\ \ell(V)=0,\ p(V)\le1}g(V).
+\]
+The domain is bounded by its recession test. Also $H/p(H)$
+stays bounded along nonzero increments of fixed determinant
+tending to zero. Otherwise dividing by $\maxn H$ and taking a
+subsequence gives a nonzero element of $Z\cap\ker\ell$.
+All limits of $H/p(H)$ lie in the displayed domain. For any
+positive maximum, restore the determinant along a maximizing
+direction with $p(V)=1$ to attain the limit.
+
+\op{Combining the cones}
+Use the largest coefficient of the slowest rate present, over
+all references. If $p(V)=\ell(V)=0$ for nonzero $V$, scaling
+$Q+tV$ by $(\Delta/\det(Q+tV))^{1/n}$ gives an exact-volume
+curve with residual asymptotic to $Y B(V)t^2/(2n)$ and error
+asymptotic to $t g(V)$. Thus some retained cone contributes
+a positive square-root coefficient. Otherwise any nonzero
+trace-tangent direction gives a positive linear ratio by the
+same scaling. For rational $Q$ all linear programs are rational.
+The condition $g(V)\ge1$ describes a finite union of rational
+polyhedra. Minimizing $B$ on each relevant piece gives a rational
+value by solving linear stationarity equations on its minimizing
+face. By homogeneity this computes the square of the maximum in
+Section~\ref{cones}. This proves Theorem~\ref{dichot}.
+
+\op{A rectangle}
+Take $Q=\diag(1,b)$, $1\le b<4$, $m=2$ and $\Delta=b$.
+In a reduced basis the first two values $1,b$ require both
+basis vectors, and the determinant forces orthogonality.
+For small error $e$, the off-diagonal entry $u$ of a nearby
+representative satisfies $u^2\le(1+b)e+e^2$. Taking both
+diagonals larger by $e$ gives equality. The automorphisms are
+signs and possible swaps, so the sharp leading factor is
+$\sqrt{1+b}$.
+
+\op{A hexagon}
+Take diagonal entries $1$, off-diagonal $1/2$, $m=1$ and
+$\Delta=3/4$. The reduction inequalities force this class.
+On $\ell=0$ the three shortest-pair variations sum to zero.
+The residual is the absolute value of their minimum. The entries of the variation
+are the first two values and the negative of the third in some
+order, even after an automorphism. The ratio is at most $2$,
+attained to first order by $(-1,-1,2)$. The sharp linear
+constant $2$ is a limit. Take both diagonals $1-e$ and
+$u=\sqrt{(1-e)^2-3/4}$ off the diagonal. A basis using
+the third pair has diagonal error $1-2e-2u>1/2-u$.
+Thus for small $e>0$ the ratio is
+$(1/2-u)/e=2+3e+O(e^2)$.
+
+\pg
+\section{At the other end of the error interval}\label{edge}
+
+Fix the determinant and references as above. The quantity
+of interest now is the full worst error
+\[
+       F_\Delta(e)=\sup\{\E(G):\det G=\Delta,\ \D(G)\le e\}.
+\]
+Section~\ref{volume} proves finiteness below $Y$. We calculate
+it exactly for $e$ sufficiently close to $Y$.
+Let $k=\min\{j:y_j=Y\}$, the \emph{first} position of the
+last observed value in the list of sign pairs. Write $r=n-1$.
+In dimension $r$ consider positive definite forms $A$ with
+\[
+              (\Phi_k(A))_k\ge1.
+\]
+Equivalently, fewer than $k$ sign pairs are strictly inside
+the unit ball. Use the squared covering radius
+\[
+       u(A)=\max_{x\in[0,1]^r}\min_{v\in\Z^r} A[x-v].
+\]
+Define
+\[
+   \beta=\min_A\det A,\quad
+   \mu=\max_{\det A=\beta}u(A),\qquad
+   M_0=\max_{i,j}(Q_i)_{jj},
+\]
+where both optimizations use the displayed constraint.
+Thus $\beta,\mu$ depend only on $n,k$.
+
+\begin{thm}\label{edgeformula}
+The two extrema $\beta,\mu$ are attained and rational. For
+all sufficiently small $\delta>0$,
+\[
+          F_\Delta(Y-\delta)
+          =\frac{\Delta}{\beta\delta^{n-1}}-M_0+\delta\mu.
+\]
+In particular $F_\Delta(e)=\infty$ for $e\ge Y$.
+\end{thm}
+
+The three terms have separate sources. A sublattice of rank
+$n-1$ can collapse, forcing the last height to grow. Putting
+the last basis vector opposite a largest reference diagonal
+saves $M_0$ in the comparison. A deepest possible translate
+of the collapsing lattice gives the final positive term.
+The proof needs quantitative control of the trade between
+height and translation. Strict concavity supplies it.
+
+\pg
+\section{The smaller lattices}\label{beta}
+
+\op{A compact family}
+For any eligible $A$ its minimum is at least $1/k^2$ by
+multiples. Thus $\beta>0$ by Section~\ref{atlas}. The identity
+is eligible, so to attain $\beta$ we can restrict to reduced
+representatives with determinant at most $2$. These lie in
+a compact subset of the positive cone by the same product
+argument as for fixed determinant. The eligibility test is
+closed. This gives existence.
+
+\op{A finite union of polytopes}
+Enclose that compact family in the interiors of finitely many
+closed rational boxes wholly in the positive cone. We may enlarge
+the family to include other compact sets of positive matrices
+when choosing the boxes. In the boxes it suffices to test a
+finite list of vectors for eligibility by a uniform eigenvalue
+bound. Allow any $k-1$ exceptions, or fewer, to $A[v]\ge1$.
+This gives closed rational polytopes consisting only of eligible
+forms. Their minimum determinant is $\beta$.
+
+Strict concavity of log determinant puts all minimizers at
+vertices, a finite set $\mathcal V$ of rational matrices.
+Moreover, on this union there is a constant $c>0$ with
+\[
+            \det A-\beta\ge c\min_{P\in\mathcal V}\maxn{A-P}.
+\]
+To see this near a minimizing vertex $P$, cover the incident
+polytopes by segments from $P$ to their faces missing $P$.
+On each such segment the log determinant at the midpoint is
+strictly above $\log\beta$, even if the far endpoint also
+minimizes. Compactness makes this gap uniform. Interpolation
+on the first half gives the linear lower bound. A zero-dimensional
+piece needs no estimate. Away from the vertices use compactness.
+
+\op{Covering radius}
+On the boxes, the minimum in $u(A)$ needs a common finite
+set of translates by comparison with $v=0$. Consequently
+$u$ is Lipschitz in the entries there. For rational $A$
+partition the unit cube by the choices of nearest translate.
+The comparisons are rational affine in $x$. On each region
+the convex quadratic takes its maximum at a vertex. This proves
+rationality and attainment of $\mu$ as well.
+
+\pg
+\section{A long last direction}\label{longlast}
+
+Set $D_\delta=\Delta/(\beta\delta^r)$. Take a rival at residual
+at most $Y-\delta$ and reduce its basis as in Section~\ref{atlas}.
+Write $\delta A$ for the Gram of the first $r$ vectors. Its
+$k$th value cannot be below $\delta$ since that would violate
+the $k$th full observation. Therefore $A$ is eligible and the
+last squared orthogonal height satisfies
+\[
+     d_n=\frac{\Delta}{\delta^r\det A}\le D_\delta .
+\]
+The full shortest value is at least $\delta/m^2$. Thus
+$d_i\gg\delta$ for all $i$. Also
+$\Delta\gg\delta^{i-1} d_i^{n-i+1}$ by the successive ratios.
+Consequently every squared basis length before the last is
+$o(D_\delta)$, uniformly. Here all implicit constants may
+depend on the fixed data.
+
+If $d_n<D_\delta/2$ then even the last squared basis length
+is at most $D_\delta/2+o(D_\delta)$. Cauchy's inequality bounds
+all cross terms and proves the upper estimate with room to
+spare. Otherwise $\det A\le2\beta$ and the first $r$ orthogonal
+squares are all $O(\delta)$ by the product bound. The matrices
+$A$ lie in a fixed compact subset of the positive cone since
+their reduced coefficients and rescaled orthogonal squares
+are bounded and the latter are bounded below. Use the boxes of
+Section~\ref{beta} including this set.
+
+Subtract a nearest vector of the first sublattice from the last
+vector. Its squared length is now at most $d_n+\delta u(A)$.
+All cross terms involving it are $O(\delta)$ by orthogonal
+projection. Permute it into a slot achieving $M_0$ and use the
+corresponding reference. For small $\delta$ its diagonal error
+dominates every other entry. Hence
+\[
+               \E(G)\le d_n+\delta u(A)-M_0.
+\]
+For a nearest $P\in\mathcal V$ we have $u(A)-\mu\le C\maxn{A-P}$.
+But $D_\delta-d_n\ge c'\delta^{-r}\maxn{A-P}$ by the determinant
+bound and $\det A\le2\beta$. The latter dominates any increase
+in $\delta u(A)$ for small $\delta$, proving the required upper
+bound.
+
+\pg
+\section{Realizing equality and reading the last tie}\label{edgeexamples}
+
+Take a minimizing form $A$ with $u(A)=\mu$ and a point $x$ where
+the squared distance to the lattice is $\mu$. On $(v,j)\in
+\Z^r\oplus\Z$ use
+\[
+                G[v,j]=\delta A[v+jx]+D_\delta j^2 .
+\]
+The determinant is $\Delta$. Any basis must use a vector with
+$j\ne0$. For $|j|=1$ such a vector has squared length at least
+$D_\delta+\delta\mu$. For $|j|\ge2$ it costs at least $4D_\delta$.
+Thus every comparison has entry error at least
+$D_\delta+\delta\mu-M_0$ for small $\delta$.
+
+All first $m$ values come from $j=0$ and equal $\delta\Phi_m(A)$.
+At positions $i\ge k$ these are at least $\delta$. At the
+finitely many earlier positions $y_i<Y$, so for small $\delta$
+the residual condition is automatic. The $k$th value of $A$
+is exactly $1$ since otherwise scaling down would improve the
+minimum determinant. Thus the residual equals $Y-\delta$.
+This finishes Theorem~\ref{edgeformula}.
+
+\op{Two-dimensional example}
+Here $r=1$. The eligible forms are $[a]$ with $a\ge1/k^2$.
+The squared covering radius at the minimum is $1/(4k^2)$. Hence
+\[
+            F_\Delta(Y-\delta)=
+              \frac{\Delta k^2}{\delta}-M_0+\frac{\delta}{4k^2}.
+\]
+Consider the square torus of Section~\ref{square} with determinant
+fixed at one. Its first three sign pairs give $1,1,2$. The fourth
+gives $2$ again, from the other diagonal of the square. Both
+lists have $k=3$ and the same unique reference, as reduction
+or the rectangle calculation shows. For both lists the answer
+near $2$ is exactly
+\[
+                       9/\delta-1+\delta/36.
+\]
+Counting four positions in place of three in the second problem
+would already give the wrong leading coefficient.
+
+The possible blowup here comes from holding the product of the
+orthogonal squares fixed. Without the volume condition a single
+unseen direction can instead grow arbitrarily at the smaller
+threshold in Theorem~\ref{escape}.
+
+\pg
+\section{Context and limits}
+
+The \emph{choir number} in dimension $n$ is the largest number
+of pairwise nonisometric flat tori in a single isospectral family.
+Nilsson, Rowlett and Rydell \cite{NRR} discuss this question in
+the broader inverse problem. The finiteness results are classical.
+For the history we follow M{\aa}rdby's account of Wolpert and
+Suwa-Bier \cite{W,SB,M}. In Chapter~3, especially the conclusion,
+M{\aa}rdby points out the difficulty of extracting an explicit
+bound in terms of dimension. See also \cite{MRR}. Pesce
+\cite{Pesce} gives estimates using the geometry of a given torus
+and a numerical bound in dimension three. Theorem~\ref{countall} gives one by
+counting ordered records. It charges a candidate for each
+superlattice, each placement and each allowed completion, even
+when many such records cannot occur. It makes no prediction
+of the exact choir number in a particular dimension.
+
+\op{Finite data}
+The argument distinguishes three questions. A fixed complete
+spectrum has only finitely many answers. An arbitrary prefix
+can have infinitely many, with a dimension bound on the
+number of isolated ones. When the entire inverse of a prefix
+is finite, one can also compare all possible rivals to the
+answer set at nonzero error. The thresholds can differ greatly
+even among small examples.
+
+\op{Related tools}
+Distance estimates from violations of linear systems go back
+to Hoffman \cite{H}. Robinson \cite{R} studied continuity
+properties of polyhedral multifunctions. Here sorting the
+measurements is part of the problem. The descent in
+Sections~\ref{red} and~\ref{lift} lets one correct a system of
+bounded coefficients regardless of the number of measurements.
+The determinant constraint calls for a separate argument.
+
+Reduction in the presence of measurement errors also arises
+in crystallographic indexing, for example in the work of
+Oishi-Tomiyasu \cite{O}. We assume an ordered list with
+multiplicities, with no missing entries before the cutoff and
+no inserted peaks. The bounds here do not address those errors.
+
+\op{Scope of the constants}
+The answer count and the existence of the qualitative rates
+are independent of choices of bases. Numerical entry errors
+refer to the chosen reference matrices. The constant in the
+volume calculation is a leading limit, whereas the constant in
+Theorem~\ref{master} holds exactly on an open interval.
+The constructive bounds are intended for certification. Their
+dependence on dimension makes direct enumeration expensive.
+
+\pg
+\begingroup\small\begin{thebibliography}{10}\raggedright
+
+\bibitem{H}
+A.~J. Hoffman.
+\emph{On approximate solutions of systems of linear inequalities}.
+Journal of Research of the National Bureau of Standards
+\textbf{49} (1952), 263--265.
+\href{https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf}
+{Research Paper 2362}.
+
+\bibitem{M}
+G. M{\aa}rdby.
+\emph{Geometric Spectral Invariants and Isospectrality}.
+Licentiate thesis, Chalmers University of Technology and
+University of Gothenburg (2025), Chapter~3.
+\href{https://research.chalmers.se/publication/549283/file/549283_Fulltext.pdf}
+{Chalmers Research 549283}.
+
+\bibitem{MRR}
+G. M{\aa}rdby, J. Rowlett and F. Rydell.
+\emph{Three's company in six dimensions: irreducible, isospectral,
+non-isometric flat tori}. Proceedings of the American Mathematical
+Society \textbf{154} (2026), 2257--2266.
+\doi{10.1090/proc/17579}.
+
+\bibitem{NRR}
+E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bulletin of the American Mathematical Society \textbf{60}
+(2023), 39--83. \doi{10.1090/bull/1770}.
+
+\bibitem{O}
+R. Oishi-Tomiyasu.
+\emph{Ideas of lattice-basis reduction theory for error-stable
+Bravais lattice determination and ab initio indexing}.
+Acta Crystallographica A \textbf{80} (2024), 339--350.
+\doi{10.1107/S2053273324004418}.
+
+\bibitem{Pesce}
+H. Pesce. \emph{Borne explicite du nombre de tores plats
+isospectraux \`a un tore donn\'e}. Manuscripta Mathematica
+\textbf{75} (1992), 211--223. \doi{10.1007/BF02567081}.
+
+\bibitem{R}
+S.~M. Robinson.
+\emph{Some continuity properties of polyhedral multifunctions}.
+In \emph{Mathematical Programming at Oberwolfach},
+Mathematical Programming Studies \textbf{14} (1981), 206--214.
+\doi{10.1007/BFb0120929}.
+
+\bibitem{SB}
+Y. Suwa-Bier.
+\emph{Positiv definite quadratische Formen mit gleichen
+Darstellungsanzahlen}. Dissertation, G\"ottingen (1984).
+Cited here through the historical accounts above.
+
+\bibitem{W}
+S. Wolpert.
+\emph{The eigenvalue spectrum as moduli for flat tori}.
+Transactions of the American Mathematical Society
+\textbf{244} (1978), 313--321.
+\doi{10.1090/S0002-9947-1978-0514879-9}.
+
+\end{thebibliography}\endgroup
+
+\op{Reproducibility and disclosure}
+The accompanying archive includes the source and exact arithmetic
+checks of the examples. The arguments in this article stand on
+their own. The author used AI assistance in research, proof
+development, programming, writing and testing. Review was internal
+and AI-assisted. There is no independent human referee report.
+
+\end{document}

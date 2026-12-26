@@ -1,0 +1,706 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.37in,vmargin=1.12in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Two flat four-tori with a sharp error bound},
+ pdfauthor={bigjokker},pdfsubject={Stability from finite spectra of real flat tori},
+ pdfkeywords={flat tori, inverse spectral problems, spectral geometry, positive quadratic forms, stability}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Two flat four-tori with a sharp error bound\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.3}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\prog}[1]{\texttt{#1.py}}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\amax}[1]{\lVert#1\rVert_{\max}}
+\newcommand{\titleblock}[1]{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \enspace$\cdot$\enspace 26 December 2026\par}
+\end{center}}
+\begin{document}
+\newcommand{\ph}{\Phi_m}
+\newcommand{\Zp}{\mathcal V}
+\newcommand{\colp}{x_+}
+\newcommand{\colm}{x_-}
+\titleblock{Two flat four-tori with a sharp error bound}
+
+\noindent
+How precisely can we recover a shape if we know the first 24,371
+eigenvalues only to within a quarter of a unit? For the list in this
+paper there are two possible shapes even with perfect data. We show
+that every noisy rival has a basis in which its frequency Gram matrix
+is within
+\[
+ \frac{20\,341\,821}{20\,289\,446}\cdot\frac14
+   \quad\text{of one of the two reference matrices, entry by entry.}
+\]
+This is about $0.25065$. It is the best possible bound. Replace the
+quarter by any smaller error allowance and the same multiplier is
+still best possible.
+
+We count positive Laplace eigenvalues on functions, with repetitions,
+in units of $4\pi^2$. The rivals are all real flat four-tori. Their
+volumes are unknown. The list comes from a one-parameter section of
+the Conway--Sloane construction. The particular pair is component
+4482 in the rank-four register~\cite{data}.
+
+\op{A smaller experiment}
+For a second list, 971 observations give the same result with factor
+$33/32$. Its sharpness has a three-term proof. The two examples
+belong to an infinite sequence. We compute the leading term of the
+multiplier as the fourth basis vector grows longer.
+
+\op{Reading guide}
+Sections~\ref{models}--\ref{answer} give the matrices and the
+statement. Section~\ref{bound} bounds the cost of the last
+coordinate and lists all translates. Sections~\ref{small}--\ref{choices}
+recover a basis from
+noisy data using six short directions and two small tables.
+Sections~\ref{converse}--\ref{values} prove exact sharpness.
+Section~\ref{limit} treats the limit, and Section~\ref{reader}
+lists checks for the reader. The short calculation in
+\texttt{long.py} uses only integer and rational arithmetic.
+It includes the two ten-term certificates for the larger experiment.
+
+\smallskip
+\noindent{\small This article stands alone. The accompanying paper on
+finite spectra treats general ranks, prescribed volumes and moving
+targets. All error bounds here refer to the original units and to
+the displayed reference bases.}
+
+\pg
+\section{The matrices and what we measure}\label{models}
+
+For an even integer $d\ge546$ put
+\[
+ A=\m{18&-6&6\\-6&24&-6\\6&-6&42},\quad
+ \colp=\m{10\\-20\\26},\qquad \colm=\m{-14\\-8\\-22}.
+\]
+The two reference matrices are
+\[
+ Q_\sigma=\m{A & x_\sigma/2\\ x_\sigma^t/2&d},\qquad \sigma\in\{+,-\}.
+\]
+These are Gram matrices of the frequency lattices. If a torus is
+$\R^4/L$, its frequency lattice is the dual $L^*$. For a frequency
+Gram $G$ its positive eigenvalues divided by $4\pi^2$ are exactly
+$G[v]=v^tGv$ on $v\in\Z^4\setminus\{0\}$.
+
+\op{Counting}
+Count one vector from each opposite pair, including multiples. Write
+$\Phi_m(G)$ for the first $m$ resulting values in increasing order,
+allowing repetitions. Put
+\[
+ T=d+32,\quad
+ m=9+\tfrac12\#\{v\in\Z^3:0<A[v]\le T\},\qquad y=\ph(Q_+).
+\]
+Hearing either $2m-1$ or $2m$ entries with both signs gives the same
+maximum-error test on two spectra. We do not assume the rival's last
+multiplicity is known. A tie may extend beyond the observation limit.
+
+\op{Errors}
+For a real positive definite symmetric $G$ let
+\[
+ D(G)=\norm{\ph(G)-y}_\infty,\qquad
+ E(G)=\min_{\sigma,\,U\in\GL_4(\Z)}\amax{U^tGU-Q_\sigma}.
+\]
+The norm on matrices is the largest absolute entry. A bound on the
+diagonals of $U^tGU$ bounds the possible integral columns of $U$,
+so the minimum exists. We let the rival change basis freely.
+A different basis for a reference can change the numerical answer.
+
+We shall use the fact that $A\succeq12I$, by the leading minors of
+$A-12I$. The form $A$ has values in $6\Z$ and the two four-variable
+forms take even integer values.
+
+\pg
+\section{Why the two entire lists agree}\label{identity}
+
+This is a coordinate version of the Conway--Sloane pair~\cite{CS}.
+Here is a direct verification. Set
+\[
+ B_\sigma=\m{4&-2&8&3\sigma\\-2&4&2&-1\\-2&-2&2&1\\0&0&0&1},\quad
+ S=\m{0&-1&-1&-1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0}.
+\]
+We interpret $\sigma$ as $1$ or $-1$. Multiplication gives
+\[
+ 2Q_\sigma=B_\sigma^t\diag(1,2,3,2d-14)B_\sigma.
+\]
+Let $J=\diag(-1,-1,1,1)$ and $M_\sigma=3\sigma I+S$. One checks
+\[
+ M_\sigma M_\sigma^t=12I,\qquad
+ M_\sigma JB_\sigma\equiv0\pmod{12},\qquad
+ |\det B_\sigma|=|\det M_\sigma|=144.
+\]
+Thus $JB_\sigma\Z^4=M_\sigma^t\Z^4$, since membership in the latter
+is exactly $M_\sigma u\equiv0\bmod 12$ and the indices agree.
+
+All coordinates of such a vector $u$ have the same parity,
+since $M_\sigma^t=3\sigma I-S$ is congruent to the all-ones
+matrix modulo two. Also
+$\sum u_i^2$ is divisible by three. At least one coordinate is
+divisible by three, since otherwise the sum would be $4$ modulo
+three. Reverse the sign of the first such coordinate $i$, obtaining
+$u'$. Then $M_{-\sigma}u'\equiv0\bmod3$. Modulo four,
+\[
+ M_{-\sigma}u'=M_\sigma u-6\sigma u-2u_i M_{-\sigma}e_i
+           \equiv0 .
+\]
+Indeed every entry in the column vector $M_{-\sigma}e_i$ in
+this formula is odd, and all entries of $u$ agree modulo two.
+The reverse operation chooses the same coordinate. This bijection
+preserves every squared coordinate and therefore all the weighted
+lengths in question.
+
+We establish below that the two bases cannot be identified by an
+integral isometry. No classification of the earlier register enters
+the proof.
+
+\pg
+\section{The sharp result}\label{answer}
+
+Use one sign for each opposite pair in the finite set
+\[
+ {\cal S}_\sigma=\{v:0<Q_\sigma[v]\le T\}/\{\pm1\}.
+\]
+Its size is $m$, as we will see in Section~\ref{bound}.
+For a real symmetric perturbation $H$ define
+\[
+ C_\sigma(d)=\max\bigl\{\amax H:
+                   |H[v]|\le1\ \text{for }v\in{\cal S}_\sigma\bigr\},
+ \qquad C(d)=\max_{\sigma} C_\sigma(d).
+\]
+
+\begin{thm}\label{main}
+For every even $d\ge546$ the reference matrices are inequivalent,
+and for all $0\le\eps\le1/4$,
+\[
+     \max_{D(G)\le\eps} E(G)= C(d)\eps .
+\]
+In particular they are the only two possible classes at zero error.
+The two exact examples are
+\[
+\begin{array}{rrrr}
+\toprule
+d & 2m-1 & C_+(d)&C_-(d)\\
+\midrule
+898&971&33/32&33/32\\
+8026&24\,371&10\,785\,819/10\,758\,136&20\,341\,821/20\,289\,446\\
+\bottomrule
+\end{array}
+\]
+As $T=d+32$ tends to infinity along this sequence,
+\[
+       C(d)=1+\frac{9\sqrt{21}}{2T}+O(T^{-3/2}).
+\]
+\end{thm}
+
+The principal issue in the first assertion is to label vectors.
+A near match of two sorted lists does not say which integer vector
+produced a given entry. We find a basis that labels all the readings,
+even when horizontal vectors and outside vectors have the same
+length. This identifies the exact finite set of linear inequalities
+governing the error. We will also go in the reverse direction and
+realize every allowed perturbation.
+
+\smallskip
+\noindent\emph{Units.} Multiplying all the reference forms by $s>0$
+multiplies the error range by $s$ and leaves the multiplier unchanged.
+
+\pg
+\section{What the last coordinate can cost}\label{bound}
+
+Write a Gram in blocks as $P,x/2,d'$ and define
+\[
+  \rho=\tfrac14 x^tP^{-1}x,\qquad F_x(v)=P[v]+x^tv .
+\]
+Completing the square shows that last coordinate $j$ costs at
+least $j^2(d'-\rho)$. For $j=1$ the value at $(v,1)$ is
+$d'+F_x(v)$, with
+\[
+    F_x(v)\ge P[v]-2\sqrt{\rho P[v]} .
+\]
+For either reference, $P=A$, $d'=d$ and $\rho=7$. Thus $|j|\ge2$
+costs more than $T$. For $j=1$ it suffices to inspect the set
+\[
+      \Zp=\{v\in\Z^3:A[v]\le148\}.
+\]
+The inequality above already gives $F_x(v)>32$ outside this set.
+There are 59 vectors including zero. It takes only the cube
+$\{-3,\ldots,3\}^3$ to find them. Every $v=(i,j,k)$ in this set
+satisfies
+\[
+     |k|\le1,\qquad |i|+|j|\le4-|k|,\qquad A[v]\le144.
+\]
+
+Here are all the translates through $T$. Each supplies one opposite
+pair. We use the representative with last coordinate $1$ and write
+only its first three coordinates.
+\[
+\begin{array}{rcc@{\qquad}rcc}
+\toprule
+ F&\colp&\colm & F&\colp&\colm\\
+\midrule
+0 &(0,0,0)&(0,0,0)&24&(-1,1,0)&(0,1,1)\\
+4 &(0,1,0)&(1,0,0)&28&(1,0,0)&(1,1,1)\\
+8 &(-1,0,0)&(1,1,0)&32&(0,1,-1)&(-1,0,0)\\
+16&(0,0,-1)&(0,1,0)&32&(1,0,-1)&(0,-1,0)\\
+20&(1,1,0)&(0,0,1)&&&\\
+\bottomrule
+\end{array}
+\]
+The horizontal list, obtained from $A$, is the same for both.
+Together these are exactly $m$ sign pairs. In particular this
+target list ends at the end of a shell, while the rival may at
+first appear to have more entries there.
+
+\pg
+\section{Seven short pairs determine a frame}\label{small}
+
+Suppose $D(G)\le\eps\le1/4$. The first seven target values in
+pairs are
+\[
+              18,\ 24,\ 30,\ 42,\ 48,\ 54,\ 54,
+\]
+and the next is $72$. Call a measured value \emph{labelled} by
+the target value in its position. Every label is even. Below
+$130$ the labels are multiples of six.
+
+We use a rounding observation. Choose either adjacent integer to
+each real coefficient independently with probabilities giving
+that coefficient as mean. The expected squared length of the
+rounding error is at most one quarter of the sum of the squared
+lengths of the basis vectors involved. Cross terms have mean zero.
+In a nonzero coset of their integral span this error never vanishes.
+
+Choose shortest pairs $a,b$ labelled $18,24$. They are independent
+since a shortest vector is primitive and its multiples cost at least
+$4(18-\eps)$ beyond the first. Their plane is saturated by rounding,
+since $(42+2\eps)/4<18-\eps$. Orient $b$ so that $a+b$ is shorter
+than or equal to $a-b$. Its value is at most $42+2\eps$. Its label
+is $30$ or $42$. If it were $42$, the parallelogram identity would
+place $a-b$ within $5\eps$ of $42$, forcing a second such label.
+Thus $a+b$ has label $30$ and $a-b$ has label $54$.
+
+The product $\langle a,b\rangle$ differs from $-6$ by at most
+$3\eps/2$. The binary Gram is therefore bounded below by
+$(12-5\eps/2)I$. A coefficient of absolute value at least two
+rules out label $42$. The smaller coefficients have already been
+accounted for. Hence the pair $c$ labelled $42$ is independent
+of $a,b$.
+
+These three vectors generate the lattice in their real span.
+Otherwise round a point in a nonzero coset. Some nonintegral
+coefficient must be on $b$ or $c$ by primitivity of $a$. Thus
+every resulting vector is off the line of $a$. Its expected value
+is at most $(84+3\eps)/4<24-\eps$, which is impossible.
+
+\pg
+\section{Six directions and all their consequences}\label{allh}
+
+The shorter of $c\pm a$ costs at most $60+2\eps$, and the
+shorter of $c\pm b$ at most $66+2\eps$. The available labels
+are $48$ and $54$, one of each. The first choice cannot have
+label $54$ since its opposite choice would be within $5\eps$
+of $66$, a missing label. Orient $c$ so $c-a$ has label $48$.
+The product $\langle a,c\rangle$ is within $3\eps/2$ of $6$.
+If $\langle b,c\rangle$ were near $6$ as well, $a+b-c$ would
+be within $8\eps$ of $48$. This forces a second label $48$.
+Thus $b+c$ has label $54$.
+
+In this basis the ternary Gram is $P=A+K$, where
+\[
+ |K_{ii}|\le\eps,\qquad |K_{ij}|\le3\eps/2,\qquad
+ |K[v]|\le4\eps\|v\|_2^2.
+\]
+All vectors in the unit cube with coordinates $0,\pm1$ have
+$|K[v]|\le12\eps$. Their target lengths are at most $120$.
+The six-unit spacing then shows that each nonzero one is
+measured with its own label, so $|K[v]|\le\eps$.
+
+\op{A parity reduction}
+For a vector $v$ outside the unit cube, choose $w$ of the same
+parity from the cube. With no odd coordinates take zero. With
+one odd coordinate use the corresponding axis. With two use the
+shorter signed sum of the two axes for $A$. With three take
+$(1,1,1)$. In the three nonzero cases $A[w]\le42,54,72$,
+respectively, while $\|v\|^2$ is at least $5,6,11$. Thus $w$
+is strictly shorter than $v$ in both $A$ and $P$, using $P\succeq11I$.
+So are $u=(v+w)/2$ and $z=(v-w)/2$. We have
+\[
+                K[v]=2K[u]+2K[z]-K[w].
+\]
+This identity will prevent a long horizontal vector from changing
+its label even if the same small error occurs on many axes.
+
+\pg
+\section{Subtracting the horizontal part}\label{subtract}
+
+Induct first on measured values of $P$. If $v$ is measured,
+the three shorter vectors in the parity reduction have errors at
+most $\eps$, counting zero as exact. Thus $|K[v]|\le5\eps$.
+Since $6\eps<2$ and $A[v]$ and all target labels are even, the
+only possible label is $A[v]$. It follows that $|K[v]|\le\eps$.
+This works for any choice of the measured members of a final tie.
+
+Conversely induct on $A[v]<T$. For a nonzero vector the same
+identity gives $P[v]\le T-2+5\eps<T-\eps$. Thus it is measured,
+and the first induction gives $|K[v]|\le\eps$. The only uncertainty
+is how many horizontal pairs with $A[v]=T$ have been measured.
+
+\op{The fourth vector}
+Remove the measured horizontal pairs. Below $T$ the remaining
+labels are exactly
+\[
+          d+0,\  d+4,\  d+8,\  d+16,\  d+20,\  d+24,\  d+28 .
+\]
+At least two more are labelled $T$. The shortest vector outside
+the ternary lattice has value $d'$ within $\eps$ of $d$. It
+completes a basis. A nontrivial extra coset would have a
+nonintegral fourth coordinate, and rounding would give an outside
+vector of value at most $(84+d+4\eps)/4<d-\eps$.
+
+Write $x/2$ for the column of products with this vector.
+Its projection has squared length $\rho\le\operatorname{tr}(P)/4
+\le21+3\eps/4$, by rounding the projection and using minimality
+among translates. Last coordinates of magnitude at least two are
+therefore impossible through $T+\eps$.
+
+The six short directions used in the determination of $P$ have
+their doubles strictly below $T$ in $A$. Thus the entries of $K$
+satisfy the previous bounds with $\eps/4$ in place of $\eps$,
+and $P\succeq(1-\eps/12)A$. If $A[v]>148$ then $A[v]\ge150$.
+In Section~\ref{bound} the lower estimate with $P[v]\ge150(47/48)$
+and $\rho\le21+3/16$ exceeds $32+2\eps$. Hence all required
+translates are in $\Zp$. For every $v\in\Zp$ its double has
+$A[2v]\le576<T$, so $|K[v]|\le\eps/4$.
+
+\pg
+\section{Rounding two products}\label{two}
+
+Let $b_0=d'-d$. An observed translate $(v,1)$ with label $d+f$
+satisfies
+\[
+ |A[v]+x^tv-f|\le\eps+|b_0|+|K[v]|\le9\eps/4.
+\]
+For each of the first two axes the cheaper signed translate is
+certainly heard. Change the sign of the fourth vector, if needed,
+so $x_1\ge0$. Subtract the measured offsets from the appropriate
+axis values, respecting signs. This gives integers $p,q$ with
+\[
+ \begin{split}
+ p&\in\{2,10,14\},\qquad q\in\{0,\pm4,\pm8,\pm16,\pm20\},\\
+ |p-x_1|,\ |q-x_2|&\le9\eps/4 .
+ \end{split}
+\]
+Indeed the first axis can use $4,8,16$ and the second can also
+use $20,24$. The offset zero was used once by the fourth vector.
+
+For $v=(i,j,0)$ in $\Zp$, put $h=A[v]+pi+qj$. This is a
+multiple of four. Its difference from the actual offset measured
+from $d$ is at most $(5/4+4\cdot9/4)\eps$. Even with an extra
+$\eps$ this is less than four. Every such measured translate
+therefore has label $d+h$. Conversely $h<32$ forces the translate
+to be measured since $h\le28$. Reject a choice that inserts an
+unavailable offset, including a repetition below $32$.
+
+Here are the survivors of this test. The last column is the first
+required offset still missing from the middle column.
+\[
+\begin{array}{rrll}
+\toprule
+ p&q&h\le32\quad(k=0)&\text{Missing}\\
+\midrule
+2&20&0,4,8,16,20&24\\
+10&-20&0,4,8,20,24,28&16\\
+14&-16&0,4,8,24,28,32,32&16\\
+14&-8&0,4,16,24,32,32,32&8\\
+14&8&0,4,8,16,32,32&20\\
+\bottomrule
+\end{array}
+\]
+We have made no rejection for excess copies at the last observation.
+
+\pg
+\section{The last product and the two answers}\label{choices}
+
+For each remaining $(p,q)$ and each $k=\pm1$, minimize
+$h=A[(i,j,k)]+pi+qj$ in $\Zp$. The minima, in the order
+$-,+$, are $(34,42)$ for the first row and $(42,34)$ for the
+others. Each has a unique minimizer with $|i|+|j|\le1$.
+The next value is at least four higher. The same vector still
+wins for its sign with the perturbed products. The error in a
+comparison with it is at most $(4\cdot9/4+1/2)\eps<4$.
+
+Every offset below $32$ supplied by $k=0$ is measured with
+its own label, so $f$ is the smallest label left for $k=\pm1$.
+Labels increase with position, so $f$ sits on the cheapest
+translate with $k=\pm1$, which is one of these two minimizers. Use its sign to set $r=k(f-\min h)$, giving
+\[
+  |r-x_3|\le(9/4+9/4)\eps=9\eps/2.
+\]
+For every $v=(i,j,k)\in\Zp$ with $|k|=1$, the integer $h+rk$
+is divisible by four. The error between this and the actual
+offset from $d$, even with an additional $\eps$, is at most
+$(9/4+3\cdot9/4+9/2)\eps<4$. Hence the label test of
+Section~\ref{two} applies again.
+
+Each entry gives $r$ followed by all offsets through $32$
+contributed by \emph{both} nonzero signs of $k$.
+Merge each with the preceding table. Bold entries succeed.
+\[
+\begin{array}{rrll}
+\toprule
+p&q&k=-1\ \text{wins first}&k=1\ \text{wins first}\\
+\midrule
+2&20 &(10\,|\,24,32)&(-18\,|\,24,28,32)\\
+10&-20&\mathbf{(26\,|\,16,32,32)}&(-18\,|\,16,20,24,24)\\
+14&-16&(26\,|\,16,32)&(-18\,|\,16,20,24,24)\\
+14&-8 &(34\,|\,8,24,28,28,32)&(-26\,|\,8,16,20,24)\\
+14&8 &\mathbf{(22\,|\,20,24,28)}&(-14\,|\,20,28)\\
+\bottomrule
+\end{array}
+\]
+The two columns are $x_+$ and $-x_-$. Change the sign of the
+last basis vector in the second case. Both columns have exactly
+two translates with offset $32$. Thus every horizontal pair at
+$T$ was also measured. In this basis the rival differs from
+one $Q_\sigma$ by $H$ with $|H[v]|\le\eps$ on the \emph{whole}
+of $\mathcal S_\sigma$. This proves the desired upper bound.
+
+\pg
+\section{Realizing every perturbation}\label{converse}
+
+Write a symmetric matrix $H$ in blocks as
+$\left(\begin{smallmatrix}S&u\\u^t&h\end{smallmatrix}\right)$.
+Assume $|H[v]|\le1$ on $\mathcal S_\sigma$ and put
+\[
+             L=(\sqrt T-2\sqrt{21})^{-2}<1/200.
+\]
+We first show $|S[z]|\le L A[z]$ for \emph{real} $z$.
+Take a unit vector $a$ for $A$ at which the absolute quotient
+has its maximum $M$. Change sign for this argument so it is
+positive there if $M>0$. In the $A$ inner product the operator
+of $S$ is self-adjoint and has eigenvector $a$ with eigenvalue $M$.
+
+Set $b=\sqrt{21}$ and $R=\sqrt T-b$. Round $R a$ to an integer
+vector $v$ with $A$-distance at most $b$, using
+$\operatorname{tr}(A)/4=21$. Write $v=(R+t)a+w$ with
+$w$ perpendicular to $a$. Then $t^2+A[w]\le b^2$ and
+$0<A[v]\le T$. Since $R>2b$,
+\[
+ 1\ge S[v]\ge M((R+t)^2-b^2+t^2)\ge M(R-b)^2.
+\]
+The last quadratic is increasing on $[-b,b]$. This proves the
+bound. In an orthonormal eigenbasis we also have
+$|v^tS w|\le L\sqrt{A[v]A[w]}$.
+
+In particular $|S_{ij}|\le42L$. We have $|h|\le1$, and the
+measured translates over individual axes give
+$|u_i|\le1+A_{ii}L/2<1.11$. The allowed perturbations thus form
+a compact polytope. For $0\le\eps\le1/4$ put $G=Q_\sigma+\eps H$.
+Its ternary block is at least $(1-\eps L)A$. Its last projection
+has squared length at most
+\[
+ \frac{(\sqrt7+\eps\,\norm{u}_2/\sqrt{12})^2}{1-\eps L}<8.
+\]
+The Schur complement is positive, so this is always a real
+positive definite Gram. No last coordinate of magnitude at least
+two is heard through $T+\eps$.
+
+\pg
+\section{No unseen vector or better basis}\label{gauge}
+
+A horizontal pair beyond $T$ has perturbed value at least
+$(1-\eps L)(T+2)>T+\eps$. Here $(T+2)L<3$ for $T\ge578$.
+Any translate with $A[v]>148$ is excluded by the projection
+bound, now with $\rho<8$. For $v\in\Zp$ the error at $(v,1)$
+is at most
+\[
+        \eps\bigl(144L+8(1.11)+1\bigr)<11\eps .
+\]
+Every previously omitted translate in this set had value at
+least $T+4$. None can enter. The observed pairs all change by
+at most $\eps$. Sorting cannot increase the largest error
+under a given matching, so $D(G)\le\eps$.
+
+It remains to verify the basis convention in $E(G)$. The chosen
+basis gives error at most $1.11\eps<0.28$. Suppose any basis
+gives error below $0.28$ against either reference. Its first
+three columns must be the three axes up to sign, in order,
+since $18,24,42$ each occur in a unique pair. The signs must
+agree since every ternary product has magnitude six. The last
+column has fourth coordinate $\pm1$ by unimodularity. Among
+such pairs only $e_4$ has perturbed value within $0.28$ of $d$.
+
+The two reference columns $x_\sigma/2$ differ from each other
+and from each other's negatives by more than one in at least
+one entry. Neither is within one of its own negative. The only
+possible sign for the fourth column is therefore the same as
+for the first three, with the original reference. This proves
+\[
+       E(Q_\sigma+\eps H)=\eps\amax H .
+\]
+It proves inequivalence at zero and proves sharpness at every
+positive error in the theorem by using a maximizing $H$.
+Notice that this last step uses a uniform separation of the
+possible bases, even though we allowed every unimodular basis
+at the outset.
+
+\pg
+\section{Three terms and ten terms}\label{values}
+
+An upper certificate for entry $34$ is an identity
+\[
+    H_{34}=\sum_i c_i H[v_i],\qquad v_i\in\mathcal S_\sigma .
+\]
+It bounds $|H_{34}|$ by $\sum_i|c_i|$. If an allowed perturbation
+attains this value, the bound is sharp. For $d=898$ use
+\[
+  H_{34}=\tfrac1{32}H[4e_3]+\tfrac12 H[e_4]
+                     -\tfrac12 H[e_4-e_3]
+\]
+on the plus form. On the minus form negate the first two terms
+and replace the third by $\tfrac12 H[e_4+e_3]$. In both cases use
+\[
+ H_{33}=\sigma/16,\qquad H_{44}=\sigma,\qquad H_{34}=33/32
+\]
+with symmetry and the other entries zero. Every measured horizontal
+vector has $|v_3|\le4$ since the squared projection of $e_3$ off
+the first two axes in $A$ is $15552/396$. The translate table
+verifies all remaining constraints. This gives $33/32$.
+
+At $d=8026$ each certificate uses ten terms. The vectors, their
+coefficients and the matching perturbations are given exactly in
+the function \texttt{coefficient\_\allowbreak witnesses} in
+\prog{long}. To check a row, use the coordinates
+\[
+  (v_1^2,v_2^2,v_3^2,v_4^2,2v_1v_2,2v_1v_3,2v_1v_4,
+                       2v_2v_3,2v_2v_4,2v_3v_4).
+\]
+The weighted sum must be the last unit row. The largest absolute
+evaluation of the integer perturbation must equal its denominator.
+The two sums of absolute coefficients are the entries of the
+second row of Theorem~\ref{main}. This is a finite rational
+calculation with no optimization routine in the verifier.
+
+All other entries satisfy the required bound in both examples.
+For $i=1,2$ put $k_i=\lfloor\sqrt{T/A_{ii}}\rfloor$. The pair
+$k_i e_i$ gives $|H_{ii}|\le1/k_i^2$, so
+$|H_{i4}|\le1+1/(2k_i^2)$. The remaining entries are bounded
+by Section~\ref{converse}.
+
+\pg
+\section{The leading term}\label{limit}
+
+Keep $L,S,u,h$ from Section~\ref{converse}. By negating $H$ if
+necessary take $u_3\ge0$. For the plus form, both $(z,1)$ and
+$(z-e_3,1)$ occur for $z=0,e_1$. Subtract the two evaluations.
+Their difference is at most two, so
+\[
+       2u_3-2\le S_{33}-2z^tS e_3 .
+\]
+Taking a weighted average with weight $1/6$ on $z=e_1$ gives
+\[
+    2u_3-2\le(e_3-e_1/3)^t S e_3\le\sqrt{40\cdot42}\,L .
+\]
+For the minus form use $(z+e_3,1)$ and $(z,1)$ with $z=0,e_2$.
+The sign on the quadratic part changes. Use weight $1/8$ on $e_2$.
+Then
+\[
+    2u_3-2\le -(e_3+e_2/4)^t S e_3
+         \le \sqrt{(81/2)\cdot42}\,L=9\sqrt{21}\,L .
+\]
+The other entries meet the latter bound for $C(d)$ as well, using
+$|u_i|\le1+12L$ for $i=1,2$.
+
+For a matching lower bound to first order set $K=\sqrt{21}\,T$.
+In the minus form take
+\[
+ S=\frac1K\m{-48&24&21\\24&-108&0\\21&0&189},
+ \qquad u=\m{0\\54/K\\-1-189/(2K)},\qquad h=1 .
+\]
+The three roots of $\det(tA-KS)$ are $\pm\sqrt{21},-45/16$.
+Thus $|S[v]|\le A[v]/T$. On the nine translates, the values
+are among $1,1-48/K,1-216/K,-1,-1+42/K$.
+Consequently
+\[
+       1+\frac{9\sqrt{21}}{2T}
+          \le C(d)\le 1+\frac{9\sqrt{21}}{2(\sqrt T-2\sqrt{21})^2}.
+\]
+This proves the asymptotic assertion and completes the theorem.
+
+\pg
+\section{An independent check by the reader}\label{reader}
+
+From the extracted folder run either of these offline commands.
+\begin{verbatim}
+python -I -B long.py
+python -I -B long.py --json
+\end{verbatim}
+The first prints the sharp factors. The second also prints the five
+rows and ten choices in Sections~\ref{two}--\ref{choices}, the
+sizes of the last shells and the number of terms in each upper
+certificate. No output file is required.
+
+\op{What to check by hand}
+For the small example the sign-pair count through $930$ in the
+ternary part is $477$. Add nine pairs to reach $486$ and take
+$2\cdot486-1=971$. Four of these $486$ pairs have value $930$. For the
+large example the corresponding numbers are $12\,177$ and
+$12\,186$, with twelve pairs in the last shell. Each count uses every copy at the boundary.
+
+For an explicit false solution at one fewer measurement replace
+$x_\sigma$ by $(-2,-20,18)^t$. Its squared projection is $683/108$,
+less than $21$. Through $32$ the translate offsets are
+\[
+  0,4,8,16,20,24,28,32.
+\] Section~\ref{bound} excludes vectors
+outside the box. Thus the data agree for
+$2m-2$ entries. The two lists then disagree, even after an
+arbitrary integral change of basis.
+
+\op{Scope and assistance}
+The basis argument concerns the original scaling of the example.
+The error bound is a worst case for the specified references.
+The author used AI assistance for research, proofs, computation,
+writing and testing. Review was internal and AI-assisted. There is
+no independent human referee report.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane.
+\emph{Four-dimensional lattices with the same theta series}.
+Int. Math. Res. Not. 1992, no.~4, 93--96.
+\doi{10.1155/S1073792892000102}.
+\bibitem{data}
+bigjokker. \emph{Rank-four isospectral census: exact two-class
+fibres for 909 named spectra}. Register and preprint, version
+2026-12-11. \doi{10.5281/zenodo.25095734}.
+\end{thebibliography}
+\end{document}
